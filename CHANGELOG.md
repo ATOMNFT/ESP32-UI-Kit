@@ -1,12 +1,15 @@
 # Changelog
 
-## 0.1.0-dev (development snapshot)
-- User confirmed all five original examples run on CYD (December 8, 2026).
-- Add reusable LVGL toggle and TFT/LVGL navigation classes, plus three new examples; these additions require compile and hardware regression testing.
-- TFT menu redraws on selection changes; LVGL menu uses native animated scrolling. Original examples retained.
-- Start Arduino library structure.
-- Import #001 TFT animated toggle class and standalone example.
-- Import #002 standalone TFT and LVGL navigation menu examples and shared model.
-- Add #003 radial gauge TFT and LVGL widget classes, gauge model and examples.
-- Separate the TFT-only toggle dependency from LVGL header to avoid a mandatory cross-framework include.
-- Compilation and physical hardware verification pending; not a stable release.
+## 0.1.0 — 2026-12-08
+
+### Added
+- Initial Arduino header-only ESP32 UI library with independent TFT_eSPI and LVGL v9 entry points.
+- #001 Animated Toggle: TFT and LVGL implementations with state callbacks.
+- #002 Navigation Menu: TFT and LVGL reusable classes, shared selection model, touch and external navigation APIs.
+- #003 Radial Gauge: TFT and LVGL implementations with animated values and configurable thresholds.
+- Eight Arduino example sketches, CYD wiring and setup documentation, illustrative previews and MIT license.
+
+### Validation
+- Maintainer confirmed all eight examples compile, upload and run on ESP32-2432S028R CYD, including regression tests after adding the reusable classes.
+- Other boards and automated CI compilation are not yet verified.
+- TFT menu redraws on selection changes; LVGL menu provides animated scrolling.

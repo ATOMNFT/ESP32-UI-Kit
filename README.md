@@ -1,8 +1,8 @@
 <p align="center"><img src="assets/banner.svg" alt="ATOMNFT ESP32 UI Kit — TFT_eSPI and LVGL v9" width="100%"></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-active%20development-0891B2" alt="Active development">
-  <img src="https://img.shields.io/badge/version-v0.1.0--dev-F59E0B" alt="Version v0.1.0 dev">
+  <img src="https://img.shields.io/badge/status-CYD%20tested-22C55E" alt="CYD tested">
+  <img src="https://img.shields.io/badge/version-v0.1.0-0891B2" alt="Version v0.1.0">
   <img src="https://img.shields.io/badge/ESP32-Arduino-006F86" alt="ESP32 Arduino">
   <img src="https://img.shields.io/badge/TFT__eSPI-2.5.x-1185A5" alt="TFT eSPI 2.5">
   <img src="https://img.shields.io/badge/LVGL-v9.2.x-1185A5" alt="LVGL 9">
@@ -11,8 +11,8 @@
 
 <p align="center"><strong>Build interfaces, not boilerplate.</strong><br>Reusable display widgets and example sketches for ESP32 projects using <strong>TFT_eSPI</strong> and <strong>LVGL v9</strong>.</p>
 
-> [!IMPORTANT]
-> **Development snapshot:** The Arduino library is being assembled on the [`dev` branch](https://github.com/ATOMNFT/ESP32-UI-Kit/tree/dev). The five original examples were confirmed working on CYD by the maintainer. The three new reusable-widget examples still require compilation and hardware testing. There is no official stable v0.1.0 release yet. The images below are **illustrative UI mockups**, not photos or captures from physical hardware.
+> [!NOTE]
+> **v0.1.0:** All eight examples were compiled, uploaded and confirmed working by the maintainer on the ESP32-2432S028R CYD, including regression testing on the updated library. Other boards are not yet validated. Gallery images are illustrative UI mockups, not hardware screenshots.
 
 ## Component gallery
 
@@ -25,9 +25,9 @@
 
 | # | Component | TFT_eSPI | LVGL v9 | Current maturity |
 |---|---|---|---|---|
-| 001 | Animated Toggle | Library class + example | Library class + new example | LVGL addition pending testing |
-| 002 | Animated Navigation Menu | Library class + examples | Library class + examples | New class examples pending testing |
-| 003 | Animated Radial Gauge | Library class + example | Library class + example | Original examples working on CYD |
+| 001 | Animated Toggle | Library class + example | Library class + new example | CYD tested |
+| 002 | Navigation Menu | Library class + examples | Library class + examples | CYD tested |
+| 003 | Animated Radial Gauge | Library class + example | Library class + example | CYD tested |
 | 004 | Toast Notification System | Planned | Planned | Roadmap |
 | 005 | Scrolling Graph | Planned | Planned | Roadmap |
 | 006 | Touch Slider | Planned | Planned | Roadmap |
@@ -54,14 +54,14 @@ Configure `TFT_eSPI/User_Setup.h` (or a selected custom setup) for your actual b
 
 ## Install
 
-### 1. Get the development library
+### 1. Get the library
 
-1. Open the [`dev` branch](https://github.com/ATOMNFT/ESP32-UI-Kit/tree/dev).
-2. Choose **Code → Download ZIP**.
+1. Open the [GitHub releases page](https://github.com/ATOMNFT/ESP32-UI-Kit/releases).
+2. Download the source ZIP for v0.1.0 once published, or download the `dev` branch ZIP for the release candidate.
 3. In Arduino IDE, choose **Sketch → Include Library → Add .ZIP Library** and select the downloaded ZIP.
 4. Install only the framework libraries required by the sketch you intend to build.
 
-**Note:** The kit is **not published in Arduino Library Manager**. Its draft ZIP is meant for development and may need updates before it compiles cleanly on your setup.
+**Note:** The kit is **not published in Arduino Library Manager**. Install the ZIP manually. Board-specific configuration is required.
 
 ### 2. Install dependencies
 
@@ -77,7 +77,7 @@ Configure `TFT_eSPI/User_Setup.h` (or a selected custom setup) for your actual b
 
 ### 3. Open an example
 
-Under **File → Examples → ATOMNFT ESP32 UI Kit**, choose an available sketch (or open it under [`examples/`](https://github.com/ATOMNFT/ESP32-UI-Kit/tree/dev/examples)). Select **ESP32 Dev Module** for CYD, review its `TFT_eSPI` setup and compile. Upload only once the configuration matches your board.
+Under **File → Examples → ATOMNFT ESP32 UI Kit**, choose an available sketch (or open it under [`examples/`](https://github.com/ATOMNFT/ESP32-UI-Kit/tree/main/examples)). Select **ESP32 Dev Module** for CYD, review its `TFT_eSPI` setup and compile. Upload only once the configuration matches your board.
 
 ## Quick start
 
@@ -129,7 +129,7 @@ void loopUI() {
 }
 ```
 
-For full board setup, see the [TFT gauge example](https://github.com/ATOMNFT/ESP32-UI-Kit/blob/dev/examples/RadialGauge_TFT/RadialGauge_TFT.ino) and [LVGL gauge example](https://github.com/ATOMNFT/ESP32-UI-Kit/blob/dev/examples/RadialGauge_LVGL/RadialGauge_LVGL.ino).
+For full board setup, see the [TFT gauge example](https://github.com/ATOMNFT/ESP32-UI-Kit/blob/main/examples/RadialGauge_TFT/RadialGauge_TFT.ino) and [LVGL gauge example](https://github.com/ATOMNFT/ESP32-UI-Kit/blob/main/examples/RadialGauge_LVGL/RadialGauge_LVGL.ino).
 
 ## Reusable widget examples
 
@@ -137,7 +137,17 @@ For full board setup, see the [TFT gauge example](https://github.com/ATOMNFT/ESP
 - `NavigationMenu_TFT`: reusable menu with `select`, `move`, `activate`, `input` and `update`; redraws on changes, with sprite allocation fallback.
 - `NavigationMenu_LVGL`: reusable menu with native touch and animated scrolling; `move` and `activate` support external controls.
 
-Keep menu item arrays and widget instances alive for the lifetime of the UI. Call `end()` before destroying a widget or replacing its parent. These three examples are new and not yet verified. The original standalone examples remain unchanged for regression testing.
+Keep menu item arrays, label strings and widget instances alive for the lifetime of the UI. For LVGL widgets call `end()` before deleting or replacing their parent; do not call widget methods after the parent is deleted. Run LVGL calls on the LVGL/UI thread. TFT menus redraw on selection changes (no animated row transition); LVGL menus animate scrolling. TFT row taps select and a separate activation confirms; LVGL row taps select and activate. All eight examples passed maintainer testing on CYD.
+
+## Integration notes and limitations
+
+- TFT radial gauge: check the return value of `begin()`; its RGB565 sprite needs contiguous heap memory (about 61 KB at radius 85). No fallback is provided for the gauge.
+- TFT navigation menu: check `begin()`; the sprite is optional and direct drawing is used if allocation fails.
+- Keep widget sizes and coordinates within the display and provide valid positive dimensions and finite gauge ranges. Use finite thresholds.
+- LVGL gauge: call `end()` before recreating the gauge or deleting its parent. The widget does not track external parent deletion.
+- Configure `lv_conf.h` for LVGL v9, enabling switch, arc, label and button widgets and RGB565 for the supplied CYD examples.
+- Example touch calibration is CYD-specific. External button and encoder drivers are not included.
+- Exact dependency patch versions and automated CI compilation have not been independently verified. Hardware testing is maintainer-reported.
 
 ## Repository layout
 
@@ -170,7 +180,7 @@ ESP32-UI-Kit/
 
 ## Development workflow
 
-- **`main`**: public project information and, once tested, stable library releases.
+- **`main`**: stable library releases.
 - **`dev`**: working implementations, fixes and new components.
 - Each new component should arrive with a reusable implementation, an Arduino `.ino` example, dependencies, hardware setup notes and a test checklist.
 - Changes are promoted from `dev` to `main` **after compilation, hardware validation and review**. Draft examples are not equivalent to stable releases.
