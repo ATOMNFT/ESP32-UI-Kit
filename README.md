@@ -1,0 +1,173 @@
+<p align="center"><img src="assets/banner.svg" alt="ATOMNFT ESP32 UI Kit — TFT_eSPI and LVGL v9" width="100%"></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/status-active%20development-0891B2" alt="Active development">
+  <img src="https://img.shields.io/badge/version-v0.1.0--dev-F59E0B" alt="Version v0.1.0 dev">
+  <img src="https://img.shields.io/badge/ESP32-Arduino-006F86" alt="ESP32 Arduino">
+  <img src="https://img.shields.io/badge/TFT__eSPI-2.5.x-1185A5" alt="TFT eSPI 2.5">
+  <img src="https://img.shields.io/badge/LVGL-v9.2.x-1185A5" alt="LVGL 9">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22C55E" alt="MIT license"></a>
+</p>
+
+<p align="center"><strong>Build interfaces, not boilerplate.</strong><br>Reusable display widgets and example sketches for ESP32 projects using <strong>TFT_eSPI</strong> and <strong>LVGL v9</strong>.</p>
+
+> [!IMPORTANT]
+> **Development snapshot:** The Arduino library is being assembled on the [`dev` branch](https://github.com/ATOMNFT/ESP32-UI-Kit/tree/dev). Components and demos have **not yet been compilation-verified or hardware-tested**. There is no official stable v0.1.0 release yet. The images below are **illustrative UI mockups**, not photos or captures from physical hardware.
+
+## Component gallery
+
+<table>
+  <tr><td align="center" width="33%"><a href="assets/preview-toggle.svg"><img src="assets/preview-toggle.svg" alt="Animated toggle switch mockup" width="100%"></a></td><td align="center" width="33%"><a href="assets/preview-menu.svg"><img src="assets/preview-menu.svg" alt="Animated menu mockup" width="100%"></a></td><td align="center" width="33%"><a href="assets/preview-gauge.svg"><img src="assets/preview-gauge.svg" alt="Animated radial gauge mockup" width="100%"></a></td></tr>
+  <tr><td align="center"><b>#001 · Animated Toggle</b><br><sub>Touch controls and state callbacks</sub></td><td align="center"><b>#002 · Navigation Menu</b><br><sub>Selection, scrolling and input adapters</sub></td><td align="center"><b>#003 · Radial Gauge</b><br><sub>Animated values and thresholds</sub></td></tr>
+</table>
+
+## What's included?
+
+| # | Component | TFT_eSPI | LVGL v9 | Current maturity |
+|---|---|---|---|---|
+| 001 | Animated Toggle | Library class + example | Planned | Needs testing |
+| 002 | Animated Navigation Menu | Standalone example + shared model | Standalone example + shared model | Needs library-class extraction and testing |
+| 003 | Animated Radial Gauge | Library class + example | Library class + example | Needs testing |
+| 004 | Toast Notification System | Planned | Planned | Roadmap |
+| 005 | Scrolling Graph | Planned | Planned | Roadmap |
+| 006 | Touch Slider | Planned | Planned | Roadmap |
+
+The goal is to offer **modular interfaces, nonblocking animation, configurable styling, and event/callback-driven behavior**. Each rendering backend has its own entry point: `ATOMNFT_TFT.h` or `ATOMNFT_LVGL.h`.
+
+## Hardware support
+
+The initial examples focus on the **ESP32-2432S028R / CYD** (ILI9341, 320 × 240 landscape, XPT2046 touch). The library design also aims to support ST7789 boards, including ESP32-C3 Super Mini, LilyGO T-Embed and TTGO T-Display, but those variants are not yet validated.
+
+<details>
+<summary><strong>CYD reference pin configuration</strong></summary>
+
+| Display / touch signal | ESP32 GPIO |
+|---|---:|
+| TFT MOSI / MISO / SCLK | 13 / 12 / 14 |
+| TFT CS / DC / RST | 15 / 2 / -1 |
+| Backlight (HIGH = on) | 21 |
+| Touch SCK / MISO / MOSI / CS | 25 / 39 / 32 / 33 |
+
+Configure `TFT_eSPI/User_Setup.h` (or a selected custom setup) for your actual board. Touch calibration may need changing with rotation or hardware revision.
+
+</details>
+
+## Install
+
+### 1. Get the development library
+
+1. Open the [`dev` branch](https://github.com/ATOMNFT/ESP32-UI-Kit/tree/dev).
+2. Choose **Code → Download ZIP**.
+3. In Arduino IDE, choose **Sketch → Include Library → Add .ZIP Library** and select the downloaded ZIP.
+4. Install only the framework libraries required by the sketch you intend to build.
+
+**Note:** The kit is **not published in Arduino Library Manager**. Its draft ZIP is meant for development and may need updates before it compiles cleanly on your setup.
+
+### 2. Install dependencies
+
+| Requirement | Version | Needed for |
+|---|---|---|
+| ESP32 Arduino board package | 3.x (targeted) | All examples |
+| TFT_eSPI | 2.5.x | TFT examples; also CYD-backed LVGL examples |
+| LVGL | 9.2.x | LVGL examples |
+| XPT2046_Touchscreen | 1.4 | CYD touch-enabled examples |
+| SPI | Included with Arduino core | Touch-enabled examples |
+
+**Independent backends:** Library consumers using `ATOMNFT_LVGL.h` do not require TFT_eSPI as a widget dependency. However, the **CYD LVGL example** uses TFT_eSPI to drive its physical display; a different LVGL display driver can be substituted in your own firmware.
+
+### 3. Open an example
+
+Under **File → Examples → ATOMNFT ESP32 UI Kit**, choose an available sketch (or open it under [`examples/`](https://github.com/ATOMNFT/ESP32-UI-Kit/tree/dev/examples)). Select **ESP32 Dev Module** for CYD, review its `TFT_eSPI` setup and compile. Upload only once the configuration matches your board.
+
+## Quick start
+
+### TFT_eSPI: radial gauge
+
+```cpp
+#include <TFT_eSPI.h>
+#include <ATOMNFT_TFT.h>
+
+TFT_eSPI tft;
+ATOMNFT::TFT::RadialGauge gauge(tft);
+
+void setup() {
+  tft.init();
+  tft.setRotation(1);
+  tft.fillScreen(TFT_BLACK);
+
+  gauge.begin(160, 120, 85, "%");
+  gauge.setRange(0, 100);
+  gauge.model.setThresholds(65, 85);
+  gauge.setValue(72);
+}
+
+void loop() {
+  gauge.update();  // Nonblocking redraw
+}
+```
+
+### LVGL v9: radial gauge
+
+The LVGL display, buffer and tick **must already be initialized** before creating the widget:
+
+```cpp
+#include <lvgl.h>
+#include <ATOMNFT_LVGL.h>
+
+ATOMNFT::LVGL::RadialGauge gauge;
+
+void createUI() {
+  gauge.begin(lv_screen_active(), 180, "%");
+  gauge.setRange(0, 100);
+  gauge.model.setThresholds(65, 85);
+  gauge.setValue(72);
+}
+
+void loopUI() {
+  gauge.update();
+  lv_timer_handler();
+}
+```
+
+For full board setup, see the [TFT gauge example](https://github.com/ATOMNFT/ESP32-UI-Kit/blob/dev/examples/RadialGauge_TFT/RadialGauge_TFT.ino) and [LVGL gauge example](https://github.com/ATOMNFT/ESP32-UI-Kit/blob/dev/examples/RadialGauge_LVGL/RadialGauge_LVGL.ino).
+
+## Repository layout
+
+```text
+ESP32-UI-Kit/
+├── assets/                 # Illustrative component previews
+├── src/
+│   ├── ATOMNFT_TFT.h      # TFT_eSPI widgets
+│   ├── ATOMNFT_LVGL.h     # LVGL v9 widgets
+│   ├── GaugeModel.h       # Shared gauge state/animation
+│   ├── MenuModel.h        # Shared navigation model
+│   └── TFTToggle.h        # TFT-only toggle widget
+├── examples/
+│   ├── AnimatedToggle/
+│   ├── AnimatedMenu_TFT/
+│   ├── AnimatedMenu_LVGL/
+│   ├── RadialGauge_TFT/
+│   └── RadialGauge_LVGL/
+├── library.properties
+├── CHANGELOG.md
+└── LICENSE
+```
+
+## Development workflow
+
+- **`main`**: public project information and, once tested, stable library releases.
+- **`dev`**: working implementations, fixes and new components.
+- Each new component should arrive with a reusable implementation, an Arduino `.ino` example, dependencies, hardware setup notes and a test checklist.
+- Changes are promoted from `dev` to `main` **after compilation, hardware validation and review**. Draft examples are not equivalent to stable releases.
+
+## Contributing
+
+Issues, bug reports, board-specific improvements and tested examples are welcome. Include your **board model, ESP32 core version, TFT_eSPI/LVGL versions, compiler output, and steps to reproduce**. Pull requests should target `dev`.
+
+## License
+
+MIT © 2026 ATOMNFT. See [LICENSE](LICENSE).
+
+---
+
+<p align="center"><strong>ATOMNFT ESP32 UI Kit</strong> · Designed for makers, embedded developers and practical ESP32 firmware projects.</p>
