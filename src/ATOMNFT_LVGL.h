@@ -2,6 +2,8 @@
 #include <lvgl.h>
 #include "GaugeModel.h"
 #include "MenuModel.h"
+#include "LVGLToggle.h"
+#include "LVGLMenu.h"
 #if LVGL_VERSION_MAJOR != 9
 #error LVGL v9 required
 #endif

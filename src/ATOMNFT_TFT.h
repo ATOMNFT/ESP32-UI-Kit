@@ -3,6 +3,7 @@
 #include "GaugeModel.h"
 #include "TFTToggle.h"
 #include "MenuModel.h"
+#include "TFTMenu.h"
 namespace ATOMNFT { namespace TFT {
 class RadialGauge {
  TFT_eSPI& d; TFT_eSprite sprite; int x=0,y=0,n=0; bool ready=false; int last=-1; float lastValue=NAN; uint32_t frame=0,lastColor=0; const char* unit="%";

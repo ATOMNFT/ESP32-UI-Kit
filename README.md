@@ -12,7 +12,7 @@
 <p align="center"><strong>Build interfaces, not boilerplate.</strong><br>Reusable display widgets and example sketches for ESP32 projects using <strong>TFT_eSPI</strong> and <strong>LVGL v9</strong>.</p>
 
 > [!IMPORTANT]
-> **Development snapshot:** The Arduino library is being assembled on the [`dev` branch](https://github.com/ATOMNFT/ESP32-UI-Kit/tree/dev). Components and demos have **not yet been compilation-verified or hardware-tested**. There is no official stable v0.1.0 release yet. The images below are **illustrative UI mockups**, not photos or captures from physical hardware.
+> **Development snapshot:** The Arduino library is being assembled on the [`dev` branch](https://github.com/ATOMNFT/ESP32-UI-Kit/tree/dev). The five original examples were confirmed working on CYD by the maintainer. The three new reusable-widget examples still require compilation and hardware testing. There is no official stable v0.1.0 release yet. The images below are **illustrative UI mockups**, not photos or captures from physical hardware.
 
 ## Component gallery
 
@@ -25,9 +25,9 @@
 
 | # | Component | TFT_eSPI | LVGL v9 | Current maturity |
 |---|---|---|---|---|
-| 001 | Animated Toggle | Library class + example | Planned | Needs testing |
-| 002 | Animated Navigation Menu | Standalone example + shared model | Standalone example + shared model | Needs library-class extraction and testing |
-| 003 | Animated Radial Gauge | Library class + example | Library class + example | Needs testing |
+| 001 | Animated Toggle | Library class + example | Library class + new example | LVGL addition pending testing |
+| 002 | Animated Navigation Menu | Library class + examples | Library class + examples | New class examples pending testing |
+| 003 | Animated Radial Gauge | Library class + example | Library class + example | Original examples working on CYD |
 | 004 | Toast Notification System | Planned | Planned | Roadmap |
 | 005 | Scrolling Graph | Planned | Planned | Roadmap |
 | 006 | Touch Slider | Planned | Planned | Roadmap |
@@ -131,6 +131,14 @@ void loopUI() {
 
 For full board setup, see the [TFT gauge example](https://github.com/ATOMNFT/ESP32-UI-Kit/blob/dev/examples/RadialGauge_TFT/RadialGauge_TFT.ino) and [LVGL gauge example](https://github.com/ATOMNFT/ESP32-UI-Kit/blob/dev/examples/RadialGauge_LVGL/RadialGauge_LVGL.ino).
 
+## Reusable widget examples
+
+- `AnimatedToggle_LVGL`: native LVGL switch with state callback.
+- `NavigationMenu_TFT`: reusable menu with `select`, `move`, `activate`, `input` and `update`; redraws on changes, with sprite allocation fallback.
+- `NavigationMenu_LVGL`: reusable menu with native touch and animated scrolling; `move` and `activate` support external controls.
+
+Keep menu item arrays and widget instances alive for the lifetime of the UI. Call `end()` before destroying a widget or replacing its parent. These three examples are new and not yet verified. The original standalone examples remain unchanged for regression testing.
+
 ## Repository layout
 
 ```text
@@ -141,13 +149,20 @@ ESP32-UI-Kit/
 │   ├── ATOMNFT_LVGL.h     # LVGL v9 widgets
 │   ├── GaugeModel.h       # Shared gauge state/animation
 │   ├── MenuModel.h        # Shared navigation model
-│   └── TFTToggle.h        # TFT-only toggle widget
+│   ├── TFTToggle.h        # TFT-only toggle widget
+│   ├── LVGLToggle.h       # LVGL-only toggle widget
+│   ├── MenuItem.h         # Shared menu item type
+│   ├── TFTMenu.h          # Reusable TFT menu
+│   └── LVGLMenu.h         # Reusable LVGL menu
 ├── examples/
 │   ├── AnimatedToggle/
 │   ├── AnimatedMenu_TFT/
 │   ├── AnimatedMenu_LVGL/
 │   ├── RadialGauge_TFT/
-│   └── RadialGauge_LVGL/
+│   ├── RadialGauge_LVGL/
+│   ├── AnimatedToggle_LVGL/
+│   ├── NavigationMenu_TFT/
+│   └── NavigationMenu_LVGL/
 ├── library.properties
 ├── CHANGELOG.md
 └── LICENSE
