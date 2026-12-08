@@ -1,0 +1,8 @@
+*.bin
+*.elf
+*.map
+*.hex
+*.log
+.vscode/
+.idea/
+build/
