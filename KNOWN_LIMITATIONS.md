@@ -1,0 +1,23 @@
+# Known limitations and development backlog
+
+## v0.1.0 baseline
+
+All eight Arduino examples passed maintainer hardware and regression testing on the ESP32-2432S028R CYD. Other boards and automated compilation remain unverified.
+
+| Limitation | Planned improvement | Tracking | Suggested priority |
+|---|---|---|---|
+| TFT navigation redraws on selection changes | Nonblocking smooth row transitions | [#2](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/2) | Medium |
+| TFT radial gauge requires contiguous sprite memory (about 61 KB at radius 85) | Lower-memory rendering and graceful allocation fallback | [#3](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/3) | High |
+| No automated compilation checks | Arduino CI with pinned dependencies and board configuration | [#4](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/4) | High |
+| ESP32-C3 Super Mini ST7789 not validated | Board-specific compilation and hardware tests | [#5](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/5) | Medium |
+| LilyGO T-Embed not validated | Board-specific compilation and hardware tests | [#6](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/6) | Medium |
+| TTGO T-Display not validated | Board-specific compilation and hardware tests | [#7](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/7) | Medium |
+
+## Integration cautions
+
+- Check TFT widget allocation results and use valid dimensions.
+- Keep menu item arrays and label strings alive while widgets use them.
+- Call LVGL widget `end()` before deleting or replacing the parent; use the LVGL UI thread.
+- CYD touch calibration is board-specific. External button and encoder drivers are not included.
+
+The first three improvements are candidates for v0.2.0; hardware validation is planned for future releases. These are proposed priorities, not commitments. Update this document as issues are resolved and validated.

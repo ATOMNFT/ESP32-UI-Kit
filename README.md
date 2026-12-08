@@ -141,6 +141,8 @@ Keep menu item arrays, label strings and widget instances alive for the lifetime
 
 ## Integration notes and limitations
 
+See [Known limitations and development backlog](KNOWN_LIMITATIONS.md) for tracked improvements.
+
 - TFT radial gauge: check the return value of `begin()`; its RGB565 sprite needs contiguous heap memory (about 61 KB at radius 85). No fallback is provided for the gauge.
 - TFT navigation menu: check `begin()`; the sprite is optional and direct drawing is used if allocation fails.
 - Keep widget sizes and coordinates within the display and provide valid positive dimensions and finite gauge ranges. Use finite thresholds.
