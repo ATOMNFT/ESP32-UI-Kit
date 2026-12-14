@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Add #004 Toast Notifications: shared FIFO/timing model, TFT and LVGL classes, two CYD examples and illustrative preview.
-- Standalone prototypes passed maintainer CYD testing; integrated examples and existing widgets await regression testing.
+- Maintainer confirmed both integrated toast examples and all eight existing examples pass CYD hardware regression testing on 2026-12-14 (10/10).
 
 ## 0.1.0 — 2026-12-08
 
