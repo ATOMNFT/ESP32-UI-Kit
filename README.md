@@ -21,6 +21,8 @@
   <tr><td align="center"><b>#001 · Animated Toggle</b><br><sub>Touch controls and state callbacks</sub></td><td align="center"><b>#002 · Navigation Menu</b><br><sub>Selection, scrolling and input adapters</sub></td><td align="center"><b>#003 · Radial Gauge</b><br><sub>Animated values and thresholds</sub></td></tr>
 </table>
 
+<p align="center"><img src="assets/preview-toast.svg" width="33%" alt="Toast notification style mockup"><br><b>#004 · Toast Notifications</b><br><sub>Illustrative styles; one toast visible at a time</sub></p>
+
 ## What's included?
 
 | # | Component | TFT_eSPI | LVGL v9 | Current maturity |
@@ -28,7 +30,7 @@
 | 001 | Animated Toggle | Library class + example | Library class + new example | CYD tested |
 | 002 | Navigation Menu | Library class + examples | Library class + examples | CYD tested |
 | 003 | Animated Radial Gauge | Library class + example | Library class + example | CYD tested |
-| 004 | Toast Notification System | Planned | Planned | Roadmap |
+| 004 | Toast Notification System | Library class + example | Library class + example | Standalone CYD tested; integration pending |
 | 005 | Scrolling Graph | Planned | Planned | Roadmap |
 | 006 | Touch Slider | Planned | Planned | Roadmap |
 
@@ -138,6 +140,10 @@ For full board setup, see the [TFT gauge example](https://github.com/ATOMNFT/ESP
 - `NavigationMenu_LVGL`: reusable menu with native touch and animated scrolling; `move` and `activate` support external controls.
 
 Keep menu item arrays, label strings and widget instances alive for the lifetime of the UI. For LVGL widgets call `end()` before deleting or replacing their parent; do not call widget methods after the parent is deleted. Run LVGL calls on the LVGL/UI thread. TFT menus redraw on selection changes (no animated row transition); LVGL menus animate scrolling. TFT row taps select and a separate activation confirms; LVGL row taps select and activate. All eight examples passed maintainer testing on CYD.
+
+### Toast notifications (dev)
+
+See [Toast integration and test guide](docs/Toast.md) and the `Toast_TFT` / `Toast_LVGL` examples. Both standalone prototypes passed CYD testing; the extracted library classes are awaiting regression testing.
 
 ## Integration notes and limitations
 
