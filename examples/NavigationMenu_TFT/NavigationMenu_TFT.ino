@@ -25,8 +25,9 @@ void startMenu(bool tryBuffer){
  if(!menu.begin(8,34,304,42,tryBuffer)){
   Serial.println("Invalid menu geometry");return;
  }
- Serial.printf("Menu mode: %s, animation: %u ms\n",
-  menu.usesSprite()?"RGB565 sprite":"direct",static_cast<unsigned>(menu.style.duration));
+ Serial.printf("Menu mode: %s, pixel buffer: %u bytes, animation: %u ms\n",
+  menu.usesSprite()?"RGB565 row buffer":"direct",static_cast<unsigned>(menu.bufferBytes()),
+  static_cast<unsigned>(menu.style.duration));
 }
 void setup(){
  Serial.begin(115200);pinMode(21,OUTPUT);digitalWrite(21,HIGH);

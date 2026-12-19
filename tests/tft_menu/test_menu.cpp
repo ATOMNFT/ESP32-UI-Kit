@@ -21,7 +21,9 @@ int main(){
  assert(!buffered.begin(-1,34,304,42));
  assert(buffered.begin(8,34,304,42));
  assert(buffered.usesSprite()&&TFT_eSprite::live==1);
- assert(direct.begin(8,34,304,42,false)&&!direct.usesSprite());
+ assert(TFT_eSprite::requestedWidth==304&&TFT_eSprite::requestedHeight==42);
+ assert(buffered.bufferBytes()==25536);
+ assert(direct.begin(8,34,304,42,false)&&!direct.usesSprite()&&direct.bufferBytes()==0);
  assert(a.raster()==b.raster());
  assert(pixel(a,290,54)==buffered.style.selected);
  buffered.onActivate(onActivate);
@@ -30,7 +32,10 @@ int main(){
  auto select=[&](int n){buffered.select(n);direct.select(n);};
  move(1);assert(buffered.selected()==1&&buffered.isAnimating());
  buffered.activate();assert(activated==1); // Logical selection/callback is immediate.
+ int transferred=a.blitPixels;b.maxFillArea=0;
  tick(110);
+ assert(a.blitPixels-transferred==2*304*42); // Repaint only the two changed rows.
+ assert(b.maxFillArea<=304*42); // No whole-menu clear for selection-only changes.
  assert(pixel(a,290,54)!=buffered.style.row&&pixel(a,290,54)!=buffered.style.selected);
  assert(pixel(a,290,96)!=buffered.style.row&&pixel(a,290,96)!=buffered.style.selected);
  tick(110);assert(!buffered.isAnimating()&&pixel(a,290,96)==buffered.style.selected);
@@ -58,14 +63,21 @@ int main(){
  assert(!buffered.begin(8,80,304,42)&&buffered.usesSprite());
  // Inject a real createSprite() failure. Preserve selected item and fall back.
  TFT_eSprite::failAllocation=true;
- assert(buffered.begin(8,34,304,42)&&!buffered.usesSprite()&&TFT_eSprite::live==0);
+ assert(buffered.begin(8,34,304,42)&&!buffered.usesSprite()&&buffered.bufferBytes()==0&&TFT_eSprite::live==0);
  assert(a.raster()==b.raster());
  buffered.style.duration=direct.style.duration=220;
  move(1);tick(110);tick(110);
  TFT_eSprite::failAllocation=false;
- assert(buffered.begin(8,34,304,42)&&buffered.usesSprite());
+ assert(buffered.begin(8,34,304,42)&&buffered.usesSprite()&&buffered.bufferBytes()==25536);
+ // Styling/invalidation repaints the whole viewport, including blank rows.
+ buffered.style.background=direct.style.background=0xAAAA;
+ buffered.invalidate();direct.invalidate();tick(33);
+ assert(pixel(a,311,34)==0xAAAA);
+ {TFT_eSPI smallA,smallB;NavigationMenu shortA(smallA,items,2,4),shortB(smallB,items,2,4);
+ assert(shortA.begin(8,34,304,42)&&shortB.begin(8,34,304,42,false));
+ assert(smallA.raster()==smallB.raster());assert(pixel(smallA,200,170)==shortA.style.background);}
  // Unsigned timestamp wraps safely.
  fakeMillis=UINT32_MAX-60;move(1);tick(100);tick(120);assert(!buffered.isAnimating());
  buffered.end();buffered.end();assert(TFT_eSprite::live==0);
- std::cout<<"TFT menu: animation, scrolling, clipping, input, wrap, fallback and recovery tests passed\n";
+ std::cout<<"TFT menu: row buffer, dirty rows, animation, scrolling, clipping, input, wrap, fallback and recovery tests passed\n";
 }

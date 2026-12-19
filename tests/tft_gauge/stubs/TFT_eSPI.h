@@ -14,7 +14,7 @@ protected:
   if(x>=0&&y>=0&&x<vw&&y<vh)pixels[(y+vy)*w+x+vx]=c;
  }
 public:
- int fills=0;
+ int fills=0,maxFillArea=0,blitPixels=0;
  explicit TFT_eSPI(int width=320,int height=240):w(width),h(height),vw(width),vh(height),pixels(w*h,0x1234){}
  int width()const{return vw;}
  int height()const{return vh;}
@@ -24,7 +24,7 @@ public:
  void startWrite(){}
  void endWrite(){}
  void fillRect(int x,int y,int width,int height,uint16_t c){
-  ++fills;
+  ++fills;maxFillArea=std::max(maxFillArea,width*height);
   for(int j=y;j<y+height;++j)for(int i=x;i<x+width;++i)pixel(i,j,c);
  }
  void fillCircle(int x,int y,int r,uint16_t c){
@@ -38,8 +38,9 @@ public:
  void drawFloat(float,int,int x,int y,int){fillRect(x-19,y-8,38,16,fg);}
  void drawString(const char*,int x,int y,int){fillRect(x-8,y-8,16,16,fg);}
  const std::vector<uint16_t>& raster()const{return pixels;}
- void blit(int x,int y,int width,int height,const std::vector<uint16_t>& source,int stride){
-  for(int j=0;j<height;++j)for(int i=0;i<width;++i)pixel(x+i,y+j,source[j*stride+i]);
+ void blit(int x,int y,int width,int height,const std::vector<uint16_t>& source,int stride,int sx=0,int sy=0){
+  blitPixels+=width*height;
+  for(int j=0;j<height;++j)for(int i=0;i<width;++i)pixel(x+i,y+j,source[(j+sy)*stride+i+sx]);
  }
 };
 
@@ -60,5 +61,5 @@ public:
  void deleteSprite(){if(allocated){allocated=false;--live;pixels.clear();}}
  void fillSprite(uint16_t c){fillRect(0,0,w,h,c);}
  void pushSprite(int x,int y){target->blit(x,y,w,h,pixels,w);}
- void pushSprite(int x,int y,int,int,int width,int height){target->blit(x,y,width,height,pixels,w);}
+ void pushSprite(int x,int y,int sx,int sy,int width,int height){target->blit(x,y,width,height,pixels,w,sx,sy);}
 };

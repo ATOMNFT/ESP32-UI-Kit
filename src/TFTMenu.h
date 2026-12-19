@@ -22,6 +22,9 @@ class NavigationMenu {
  uint32_t began=0,lastFrame=0;
  uint16_t animationDuration=0;
  int drawnFirst=0,drawnOffset=0;
+ bool forceRepaint=true;
+ float drawnSelected=0;
+ MenuStyle drawnStyle;
 
  void advance(uint32_t now){
   if(!animating)return;
@@ -65,21 +68,57 @@ class NavigationMenu {
   return row<count?row:-1;
  }
 
+ uint16_t rowColor(int n,float selection)const{
+  return blend565(style.row,style.selected,1.0f-fabsf(n-selection));
+ }
+
+ bool styleChanged()const{
+  return style.background!=drawnStyle.background||style.row!=drawnStyle.row||
+   style.selected!=drawnStyle.selected||style.text!=drawnStyle.text||
+   style.radius!=drawnStyle.radius||style.font!=drawnStyle.font;
+ }
+
  template<class Surface>
- void paint(Surface& s){
+ void paintRow(Surface& s,int n,int top,uint16_t bg){
+  if(n>=count)return;
   s.setTextDatum(ML_DATUM);
   s.setTextSize(1);
   s.setTextPadding(0);
-  for(int i=0;i<=visible&&drawnFirst+i<count;++i){
-   const int n=drawnFirst+i,py=i*h-drawnOffset+2;
-   if(py>=h*visible||py+h-4<=0)continue;
-   const float weight=1.0f-fabsf(n-visualSelected);
-   const uint16_t bg=blend565(style.row,style.selected,weight);
-   s.fillRoundRect(0,py,w-2,h-4,style.radius,bg);
-   s.setTextColor(style.text,bg);
-   s.drawString(items[n].icon?items[n].icon:"",12,py+h/2-2,style.font);
-   s.drawString(items[n].label?items[n].label:"",44,py+h/2-2,style.font);
+  s.fillRoundRect(0,top+2,w-2,h-4,style.radius,bg);
+  s.setTextColor(style.text,bg);
+  s.drawString(items[n].icon?items[n].icon:"",12,top+h/2,style.font);
+  s.drawString(items[n].label?items[n].label:"",44,top+h/2,style.font);
+ }
+
+ void redraw(bool all){
+  const int height=h*visible;
+  // During scroll, redraw every visible band. When the viewport is unchanged,
+  // only repaint rows whose quantized selection color has actually changed.
+  if(!buffered){
+   display.setViewport(x,y,w,height);
+   display.startWrite();
+   if(all)display.fillRect(0,0,w,height,style.background);
   }
+  for(int i=0;i<=visible;++i){
+   const int n=drawnFirst+i,top=i*h-drawnOffset;
+   if(top>=height||top+h<=0)continue;
+   const uint16_t bg=rowColor(n,visualSelected);
+   if(!all&&(n>=count||bg==rowColor(n,drawnSelected)))continue;
+   if(buffered){
+    // Render the entire row once into a single reusable RGB565 sprite,
+    // then transfer just its visible slice (including empty-row background).
+    canvas.fillSprite(style.background);
+    paintRow(canvas,n,0,bg);
+    const int srcY=top<0?-top:0;
+    const int dstY=top<0?0:top;
+    const int rows=min(h-srcY,height-dstY);
+    canvas.pushSprite(x,y+dstY,0,srcY,w,rows);
+   }else{
+    // Non-scrolling color changes need no background clear, reducing flashes.
+    paintRow(display,n,top,bg);
+   }
+  }
+  if(!buffered){display.endWrite();display.resetViewport();}
  }
 
 public:
@@ -102,10 +141,10 @@ public:
   x=left;y=top;w=width;h=rowHeight;
   if(tryBuffer){
    canvas.setColorDepth(16);
-   buffered=canvas.createSprite(w,h*visible)!=nullptr;
+   buffered=canvas.createSprite(w,h)!=nullptr;
   }
   visualFirst=nav.first;visualSelected=nav.selected;
-  ready=true;dirty=true;lastFrame=millis()-33U;update();
+  ready=true;dirty=true;forceRepaint=true;lastFrame=millis()-33U;update();
   return true;
  }
 
@@ -115,6 +154,8 @@ public:
  }
 
  bool usesSprite()const{return buffered;}
+ // Nominal pixel storage, excluding TFT_eSPI allocation overhead.
+ uint32_t bufferBytes()const{return buffered?uint32_t(w)*uint32_t(h)*2U:0U;}
  bool isAnimating()const{return animating;}
  int selected()const{return nav.selected;}
  void onActivate(void(*cb)(int)){nav.onActivate=cb;}
@@ -136,7 +177,7 @@ public:
  }
 
  void activate(){if(ready)nav.activate();}
- void invalidate(){dirty=true;}
+ void invalidate(){dirty=true;forceRepaint=true;}
 
  // Hit-test the last rendered frame, not the target viewport.
  // A tap selects; activate() remains a separate action.
@@ -154,19 +195,13 @@ public:
   const uint32_t now=millis();
   if(uint32_t(now-lastFrame)<33)return;
   lastFrame=now;advance(now);
-  drawnFirst=int(floorf(visualFirst));
-  drawnOffset=lroundf((visualFirst-drawnFirst)*h);
-  if(drawnOffset>=h){++drawnFirst;drawnOffset=0;}
-  if(buffered){
-   canvas.fillSprite(style.background);paint(canvas);canvas.pushSprite(x,y);
-  }else{
-   // Clip partially visible scrolling rows to the menu rectangle.
-   display.setViewport(x,y,w,h*visible);
-   display.startWrite();
-   display.fillRect(0,0,w,h*visible,style.background);
-   paint(display);
-   display.endWrite();display.resetViewport();
-  }
+  int first=int(floorf(visualFirst));
+  int offset=lroundf((visualFirst-first)*h);
+  if(offset>=h){++first;offset=0;}
+  const bool all=forceRepaint||first!=drawnFirst||offset!=drawnOffset||styleChanged();
+  drawnFirst=first;drawnOffset=offset;
+  redraw(all);
+  drawnSelected=visualSelected;drawnStyle=style;forceRepaint=false;
   dirty=animating;
  }
 };
