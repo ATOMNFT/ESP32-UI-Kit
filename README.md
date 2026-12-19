@@ -1,8 +1,8 @@
 <p align="center"><img src="assets/banner.svg" alt="ATOMNFT ESP32 UI Kit — TFT_eSPI and LVGL v9" width="100%"></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-CYD%20tested-22C55E" alt="CYD tested">
-  <img src="https://img.shields.io/badge/version-v0.2.0-0891B2" alt="Version v0.2.0">
+  <img src="https://img.shields.io/badge/status-CYD%20%2B%20T--Display%20tested-22C55E" alt="CYD and original T-Display tested">
+  <img src="https://img.shields.io/badge/version-v0.3.0-0891B2" alt="Version v0.3.0">
   <img src="https://img.shields.io/badge/ESP32-Arduino-006F86" alt="ESP32 Arduino">
   <img src="https://img.shields.io/badge/TFT__eSPI-2.5.x-1185A5" alt="TFT eSPI 2.5">
   <img src="https://img.shields.io/badge/LVGL-v9.2.x-1185A5" alt="LVGL 9">
@@ -12,7 +12,7 @@
 <p align="center"><strong>Build interfaces, not boilerplate.</strong><br>Reusable display widgets and example sketches for ESP32 projects using <strong>TFT_eSPI</strong> and <strong>LVGL v9</strong>.</p>
 
 > [!NOTE]
-> **v0.2.0:** All ten examples passed maintainer CYD regression testing on December 14, 2026. Subsequent TFT gauge and menu optimizations passed targeted CYD retesting. Arduino CI compiles all ten examples with pinned dependencies and includes host regression tests. Other boards are not yet validated. Gallery images are illustrative UI mockups, not hardware screenshots.
+> **v0.3.0:** Adds eight examples for the original 240 × 135 TTGO T-Display, with maintainer-reported hardware testing across all four components. The existing ten CYD examples passed maintainer regression testing on December 14, 2026, followed by targeted tests of the TFT gauge/menu optimizations. Core widget source and existing CYD sketches are unchanged from v0.2.0. All 18 examples passed CI on the implementation commit. See the T-Display guide for hardware scope and limitations. Gallery images are illustrative UI mockups, not hardware screenshots.
 
 ## Component gallery
 
@@ -27,10 +27,10 @@
 
 | # | Component | TFT_eSPI | LVGL v9 | Current maturity |
 |---|---|---|---|---|
-| 001 | Animated Toggle | Library class + example | Library class + new example | CYD tested |
-| 002 | Navigation Menu | Library class + examples | Library class + examples | CYD tested (updated TFT buffered animation confirmed) |
-| 003 | Animated Radial Gauge | Library class + example | Library class + example | CYD tested (optimized TFT modes confirmed) |
-| 004 | Toast Notification System | Library class + example | Library class + example | CYD tested |
+| 001 | Animated Toggle | Library class + example | Library class + new example | CYD + original T-Display tested |
+| 002 | Navigation Menu | Library class + examples | Library class + examples | CYD + original T-Display tested |
+| 003 | Animated Radial Gauge | Library class + example | Library class + example | CYD + original T-Display tested; TFT flicker documented |
+| 004 | Toast Notification System | Library class + example | Library class + example | CYD + original T-Display tested |
 | 005 | Scrolling Graph | Planned | Planned | Roadmap |
 | 006 | Touch Slider | Planned | Planned | Roadmap |
 
@@ -38,7 +38,7 @@ The goal is to offer **modular interfaces, nonblocking animation, configurable s
 
 ## Hardware support
 
-The initial examples focus on the **ESP32-2432S028R / CYD** (ILI9341, 320 × 240 landscape, XPT2046 touch). The library design also aims to support ST7789 boards, including ESP32-C3 Super Mini, LilyGO T-Embed and TTGO T-Display, but those variants are not yet validated.
+The initial examples focus on the **ESP32-2432S028R / CYD** (ILI9341, 320 × 240 landscape, XPT2046 touch). Eight dedicated examples for the original 240 × 135 TTGO T-Display (ST7789) across all four components passed maintainer-reported hardware testing. Minor TFT gauge flicker remains; see the [T-Display setup and validation guide](docs/TTGO-T-Display.md) for details and limitations. ESP32-C3 Super Mini, LilyGO T-Embed and other T-Display variants remain unvalidated.
 
 <details>
 <summary><strong>CYD reference pin configuration</strong></summary>
@@ -59,7 +59,7 @@ Configure `TFT_eSPI/User_Setup.h` (or a selected custom setup) for your actual b
 ### 1. Get the library
 
 1. Open the [GitHub releases page](https://github.com/ATOMNFT/ESP32-UI-Kit/releases).
-2. Download the source ZIP for v0.2.0 from Releases once published, or use the `dev` branch ZIP for development testing.
+2. Download the source ZIP for v0.3.0 from Releases once published, or use the `dev` branch ZIP for development testing.
 3. In Arduino IDE, choose **Sketch → Include Library → Add .ZIP Library** and select the downloaded ZIP.
 4. Install only the framework libraries required by the sketch you intend to build.
 
@@ -183,7 +183,15 @@ ESP32-UI-Kit/
 │   ├── NavigationMenu_TFT/
 │   ├── NavigationMenu_LVGL/
 │   ├── Toast_TFT/
-│   └── Toast_LVGL/
+│   ├── Toast_LVGL/
+│   ├── RadialGauge_TDisplay_TFT/
+│   ├── RadialGauge_TDisplay_LVGL/
+│   ├── AnimatedToggle_TDisplay_TFT/
+│   ├── AnimatedToggle_TDisplay_LVGL/
+│   ├── NavigationMenu_TDisplay_TFT/
+│   ├── NavigationMenu_TDisplay_LVGL/
+│   ├── Toast_TDisplay_TFT/
+│   └── Toast_TDisplay_LVGL/
 ├── library.properties
 ├── CHANGELOG.md
 └── LICENSE
@@ -201,7 +209,7 @@ The [Arduino compilation workflow](https://github.com/ATOMNFT/ESP32-UI-Kit/actio
 | XPT2046_Touchscreen | 1.4.0 |
 | LVGL (LVGL jobs only) | 9.2.2 |
 
-CI uses ESP32 Dev Module (`esp32:esp32:esp32`) and the CYD ILI9341 setup with HSPI display and separate VSPI touch; LVGL uses RGB565. Display and LVGL configuration is created in the runner's temporary sketchbook, not in the checked-out library. For local reproduction, see the dependency and setup steps in [the workflow](.github/workflows/arduino-compile.yml).
+CI uses ESP32 Dev Module (`esp32:esp32:esp32`). Examples with `_TDisplay_` in the folder name use the pinned TFT_eSPI Setup25 ST7789 configuration; the other examples retain the CYD ILI9341 setup with HSPI display and separate VSPI touch. LVGL uses RGB565. Display and LVGL configuration is created in the runner's temporary sketchbook, not in the checked-out library. For local reproduction, see the dependency and setup steps in [the workflow](.github/workflows/arduino-compile.yml).
 
 Compilation checks do not replace board testing, validate touch calibration, or establish support for other hardware. See individual Actions job logs for errors and memory-use reports.
 
