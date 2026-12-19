@@ -6,8 +6,8 @@ All eight Arduino examples passed maintainer hardware and regression testing on 
 
 | Limitation | Planned improvement | Tracking | Suggested priority |
 |---|---|---|---|
-| TFT navigation redraws on selection changes | Nonblocking smooth row transitions | [#2](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/2) | Medium |
-| TFT radial gauge optimized on dev; physical visual regression pending | RGB565 band buffer (77% smaller at radius 85), direct fallback and host allocation-failure test | [#3](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/3) | High |
+| TFT navigation animation implemented on dev; CYD visual regression pending | Eased selection color/scroll transitions, clipped direct fallback and host regression | [#2](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/2) | Medium |
+| TFT radial gauge optimized and hardware-tested on dev; direct mode has minor flicker | RGB565 band buffer (77% smaller at radius 85), direct fallback and host allocation-failure test | [#3](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/3) | High |
 | Arduino CI implemented on dev; verify the latest run before promotion | Pinned Arduino CI for all discovered CYD examples | [#4](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/4) | High |
 | ESP32-C3 Super Mini ST7789 not validated | Board-specific compilation and hardware tests | [#5](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/5) | Medium |
 | LilyGO T-Embed not validated | Board-specific compilation and hardware tests | [#6](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/6) | Medium |

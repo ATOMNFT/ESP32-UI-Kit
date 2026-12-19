@@ -27,3 +27,6 @@ The Arduino CI matrix compiles all actual examples using the pinned dependencies
 6. Record the board, core/library versions, any visible flicker, and the result before merging.
 
 Forced direct mode exercises the fallback rendering on hardware without deliberately exhausting ESP32 heap. Automatic allocation-failure selection is covered by the host test.
+
+## Maintainer hardware result
+On CYD, the maintainer confirmed the reported 13,920-byte buffered and zero-byte direct modes, smooth buffered animation, correct direct rendering with minor flicker, and repeated buffer reallocation/mode switching. GitHub Actions run 3 passed the full compile matrix and gauge host regression. The fallback's minor flicker remains documented.

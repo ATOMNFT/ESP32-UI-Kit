@@ -1,7 +1,7 @@
 #pragma once
 #include "Arduino.h"
 #include <vector>
-constexpr int MC_DATUM=4;
+constexpr int MC_DATUM=4, ML_DATUM=3;
 
 // A clipped in-memory raster. Text is deliberately represented by rectangles:
 // this tests band boundaries and placement, not TFT_eSPI font rasterization.
@@ -30,6 +30,7 @@ public:
  void fillCircle(int x,int y,int r,uint16_t c){
   for(int j=-r;j<=r;++j)for(int i=-r;i<=r;++i)if(i*i+j*j<=r*r)pixel(x+i,y+j,c);
  }
+ void fillRoundRect(int x,int y,int width,int height,int,uint16_t c){fillRect(x,y,width,height,c);}
  void setTextDatum(int){}
  void setTextSize(int){}
  void setTextPadding(int){}
@@ -58,5 +59,6 @@ public:
  }
  void deleteSprite(){if(allocated){allocated=false;--live;pixels.clear();}}
  void fillSprite(uint16_t c){fillRect(0,0,w,h,c);}
+ void pushSprite(int x,int y){target->blit(x,y,w,h,pixels,w);}
  void pushSprite(int x,int y,int,int,int width,int height){target->blit(x,y,width,height,pixels,w);}
 };

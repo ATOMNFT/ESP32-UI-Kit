@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   gauge-regression:
-    name: TFT gauge allocation and rendering regression
+    name: TFT gauge and menu host regression
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -24,6 +24,8 @@ jobs:
         run: |
           g++ -std=c++11 -Wall -Wextra -Werror -I tests/tft_gauge/stubs -I src tests/tft_gauge/test_gauge.cpp -o /tmp/tft-gauge-test
           /tmp/tft-gauge-test
+          g++ -std=c++11 -Wall -Wextra -Werror -I tests/tft_gauge/stubs -I src tests/tft_menu/test_menu.cpp -o /tmp/tft-menu-test
+          /tmp/tft-menu-test
 
   discover:
     name: Discover Arduino examples

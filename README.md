@@ -28,8 +28,8 @@
 | # | Component | TFT_eSPI | LVGL v9 | Current maturity |
 |---|---|---|---|---|
 | 001 | Animated Toggle | Library class + example | Library class + new example | CYD tested |
-| 002 | Navigation Menu | Library class + examples | Library class + examples | CYD tested |
-| 003 | Animated Radial Gauge | Library class + example | Library class + example | CYD tested baseline; TFT buffer update pending hardware regression |
+| 002 | Navigation Menu | Library class + examples | Library class + examples | CYD tested baseline; TFT animation update pending hardware regression |
+| 003 | Animated Radial Gauge | Library class + example | Library class + example | CYD tested (optimized TFT modes confirmed) |
 | 004 | Toast Notification System | Library class + example | Library class + example | CYD tested |
 | 005 | Scrolling Graph | Planned | Planned | Roadmap |
 | 006 | Touch Slider | Planned | Planned | Roadmap |
@@ -136,10 +136,10 @@ For full board setup, see the [TFT gauge example](https://github.com/ATOMNFT/ESP
 ## Reusable widget examples
 
 - `AnimatedToggle_LVGL`: native LVGL switch with state callback.
-- `NavigationMenu_TFT`: reusable menu with `select`, `move`, `activate`, `input` and `update`; redraws on changes, with sprite allocation fallback.
+- `NavigationMenu_TFT`: reusable menu with `select`, `move`, `activate`, `input` and `update`; nonblocking selection and scroll animations, with sprite allocation fallback.
 - `NavigationMenu_LVGL`: reusable menu with native touch and animated scrolling; `move` and `activate` support external controls.
 
-Keep menu item arrays, label strings and widget instances alive for the lifetime of the UI. For LVGL widgets call `end()` before deleting or replacing their parent; do not call widget methods after the parent is deleted. Run LVGL calls on the LVGL/UI thread. TFT menus redraw on selection changes (no animated row transition); LVGL menus animate scrolling. TFT row taps select and a separate activation confirms; LVGL row taps select and activate. All ten examples passed maintainer regression testing on CYD on December 14, 2026.
+Keep menu item arrays, label strings and widget instances alive for the lifetime of the UI. For LVGL widgets call `end()` before deleting or replacing their parent; do not call widget methods after the parent is deleted. Run LVGL calls on the LVGL/UI thread. TFT menus animate selection colors and vertical scrolling at up to approximately 30 FPS; LVGL menus animate scrolling natively. TFT row taps select and a separate activation confirms; LVGL row taps select and activate. All ten examples passed maintainer regression testing on CYD on December 14, 2026.
 
 ### Toast notifications (dev)
 
@@ -149,8 +149,8 @@ See [Toast integration and test guide](docs/Toast.md) and the `Toast_TFT` / `Toa
 
 See [Known limitations and development backlog](KNOWN_LIMITATIONS.md) for tracked improvements.
 
-- TFT radial gauge: check `begin()` for invalid geometry. The RGB565 band buffer reduces nominal sprite storage from 60,552 to 13,920 bytes at radius 85 (77% less); if allocation fails, drawing falls back to the TFT directly. Use `isBuffered()` and `bufferBytes()` to inspect the mode. Direct drawing may flicker and resets the viewport/text settings; reserve the gauge rectangle on a full-screen viewport. See [TFT gauge validation](docs/TFTGauge.md) for the hardware checklist.
-- TFT navigation menu: check `begin()`; the sprite is optional and direct drawing is used if allocation fails.
+- TFT radial gauge: check `begin()` for invalid geometry. The RGB565 band buffer reduces nominal sprite storage from 60,552 to 13,920 bytes at radius 85 (77% less); if allocation fails, drawing falls back to the TFT directly. Use `isBuffered()` and `bufferBytes()` to inspect the mode. Direct drawing may flicker and resets the viewport/text settings; reserve the gauge rectangle on a full-screen viewport. The maintainer confirmed smooth buffered animation, correct direct rendering with minor flicker, and repeated mode switching on CYD. See [TFT gauge validation](docs/TFTGauge.md).
+- TFT navigation menu: check `begin()` for invalid geometry; it automatically falls back to direct drawing if the sprite cannot be allocated. Direct mode may flicker and resets the viewport/text settings. Set `style.duration` to customize timing or zero for instant updates. See [TFT menu validation](docs/TFTMenu.md).
 - Keep widget sizes and coordinates within the display and provide valid positive dimensions and finite gauge ranges. Use finite thresholds.
 - LVGL gauge: call `end()` before recreating the gauge or deleting its parent. The widget does not track external parent deletion.
 - Configure `lv_conf.h` for LVGL v9, enabling switch, arc, label and button widgets and RGB565 for the supplied CYD examples.

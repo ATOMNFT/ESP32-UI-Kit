@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- Optimize TFT radial gauge using RGB565 bands (13,920 vs 60,552 nominal sprite bytes at radius 85), automatic direct fallback, explicit mode selection and host regression testing (#3). CYD visual validation pending.
+- Add nonblocking TFT navigation selection-color and vertical scrolling transitions, configurable duration, rendered-frame touch mapping, and direct-renderer regression tests (#2). CYD hardware regression pending.
+
+- Optimize TFT radial gauge using RGB565 bands (13,920 vs 60,552 nominal sprite bytes at radius 85), automatic direct fallback, explicit mode selection and host regression testing (#3). Maintainer confirmed smooth buffered rendering, correct direct rendering with minor flicker, and repeated mode changes on CYD.
 
 - Add Arduino CLI CI for all discovered CYD examples (TFT and LVGL), with pinned dependencies and runner-local display configuration (#4).
 
