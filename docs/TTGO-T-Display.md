@@ -89,6 +89,24 @@ Test both at 115200 baud:
 - Individual button hold, wrap, rendering-mode and extended-run results were not separately logged.
 - [Arduino compilation](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50549304122) passed for the implementation commit.
 
-## Later stages
+## Stage 4 — toast notifications (hardware tests pending)
 
-Adapt and hardware-test both backends of toast notifications for the smaller display and button/serial input. Record the actual board revision and input mapping before declaring general support or closing #7. Preserve the existing CYD examples.
+Examples: `Toast_TDisplay_TFT` and `Toast_TDisplay_LVGL`. Centered 224 × 48 toast at y=8, separate title/status area and 30 ms debounced buttons. LVGL display buffer: 9,600 bytes. TFT retains its direct drawing implementation.
+
+| Input | Action |
+|---|---|
+| GPIO0 or Serial `q` | Queue next type: INFO → SUCCESS → WARNING → ERROR |
+| GPIO35 or Serial `x` | Request dismissal of the fully visible toast |
+
+Demo starts empty and shows next type and pending FIFO count. Six pending entries plus one active toast; a full queue rejects new items and retains the next type for retry. Visible hold is 2.5 seconds, excluding animation. The existing model ignores dismissal during entry/exit or while idle; serial reports an attempt, not guaranteed dismissal. No real network, battery or settings operations occur.
+
+Test both at 115200 baud:
+- Press GPIO0 four times, allowing each toast to display; confirm type, message, color and FIFO order. Check readability and clipping.
+- Observe automatic dismissal, then press GPIO35 during a fully visible toast; confirm early dismissal and transition to the next queued notification.
+- Press rapidly or send repeated `q` characters to fill the queue. Confirm 6/6 pending, full rejection, then FIFO draining without overwriting older items.
+- Hold either button; verify one request per press and normal operation after release. Try dismissal when idle; no crash or change expected.
+- Watch title/status area for stale pixels, flicker and clipping; verify pending counts return to zero. Run for one minute and record observations.
+
+## Completion
+
+Record actual board revision, IDE/core/library versions and outstanding hardware checklist results before declaring general support or closing #7. Preserve existing CYD examples and core widgets.

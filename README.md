@@ -38,7 +38,7 @@ The goal is to offer **modular interfaces, nonblocking animation, configurable s
 
 ## Hardware support
 
-The initial examples focus on the **ESP32-2432S028R / CYD** (ILI9341, 320 × 240 landscape, XPT2046 touch). The library design also aims to support ST7789 boards, including ESP32-C3 Super Mini, LilyGO T-Embed and TTGO T-Display, but those variants are not yet validated. Development-only gauge, animated toggle and navigation menu examples for the original 240 × 135 TTGO T-Display are available; see the [T-Display setup and validation guide](docs/TTGO-T-Display.md).
+The initial examples focus on the **ESP32-2432S028R / CYD** (ILI9341, 320 × 240 landscape, XPT2046 touch). The library design also aims to support ST7789 boards, including ESP32-C3 Super Mini, LilyGO T-Embed and TTGO T-Display, but those variants are not yet validated. Development-only gauge, animated toggle, navigation menu and toast examples for the original 240 × 135 TTGO T-Display are available; see the [T-Display setup and validation guide](docs/TTGO-T-Display.md).
 
 <details>
 <summary><strong>CYD reference pin configuration</strong></summary>
@@ -189,7 +189,9 @@ ESP32-UI-Kit/
 │   ├── AnimatedToggle_TDisplay_TFT/
 │   ├── AnimatedToggle_TDisplay_LVGL/
 │   ├── NavigationMenu_TDisplay_TFT/
-│   └── NavigationMenu_TDisplay_LVGL/
+│   ├── NavigationMenu_TDisplay_LVGL/
+│   ├── Toast_TDisplay_TFT/
+│   └── Toast_TDisplay_LVGL/
 ├── library.properties
 ├── CHANGELOG.md
 └── LICENSE

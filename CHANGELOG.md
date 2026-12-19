@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add original TTGO T-Display TFT and LVGL toast examples with physical-button queue/dismiss actions, compact layouts and pending FIFO diagnostics (#7). Hardware validation pending.
+
 - Add original TTGO T-Display TFT and LVGL three-row navigation menu examples with debounced short-press movement, long-press activation and serial diagnostics (#7). Hardware validation pending.
 
 - Add original TTGO T-Display TFT and LVGL animated toggle examples with debounced onboard GPIO0/GPIO35 buttons and serial state feedback (#7). Hardware validation pending.
