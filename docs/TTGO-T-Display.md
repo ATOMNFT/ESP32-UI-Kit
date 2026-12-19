@@ -59,6 +59,30 @@ Test both examples at 115200 baud:
 - Maintainer confirmed the display, transitions and held-button behavior looked good in response to the targeted checks.
 - [Arduino compilation](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50546640304) passed for the new examples. Maintainer subsequently reported the LVGL version working great as well; individual LVGL long-hold and rapid-press checks were not separately reported.
 
+## Stage 3 — navigation menu (hardware tests pending)
+
+Examples: `NavigationMenu_TDisplay_TFT` and `NavigationMenu_TDisplay_LVGL`. Three visible rows (224 × 28 each) and seven menu items, with existing widget navigation, scrolling and activation callbacks. TFT nominal row buffer is 12,544 bytes (direct fallback 0); LVGL partial RGB565 display buffer is 9,600 bytes.
+
+| Input | Action |
+|---|---|
+| GPIO0 short press/release | Up (wraps first to last) |
+| GPIO35 short press/release | Down (wraps last to first) |
+| GPIO35 hold 500 ms | Activate once; release does not move down |
+| GPIO0 hold | No action |
+| Serial `u/n/s` | Up/down/activate |
+| Serial `0/a` | Disable/enable subsequent animations |
+| TFT-only Serial `d/b` | Direct/buffered rendering |
+
+Buttons use 30 ms nonblocking debounce. The short event is deferred until release so a hold never triggers a second selection operation. Release GPIO0 before resetting/uploading. No real actions are executed; activation prints the selected label.
+
+Test both at 115200 baud:
+- Verify three whole rows, visible header/footer, correct selection colors and no clipping.
+- Short press GPIO35 repeatedly past the third row, then GPIO0 back through the list; verify each selection and smooth scroll. Check wrapping at both ends.
+- Hold GPIO35 for at least 2 seconds; expect one `Activated: ...` callback and no extra selection on release. A short GPIO35 tap must not activate.
+- Try short presses during scrolling and rapid separate presses (allow debounce time); note any missed/duplicate events or resets.
+- TFT: switch between `d` and `b` while scrolling; expect 0 and 12,544 bytes respectively, and no selection reset; compare flicker. LVGL: verify native scrolling with animation enabled and instant scrolling with animation disabled.
+- Note behavior and toolchain versions after running at least one minute.
+
 ## Later stages
 
-Adapt and hardware-test both backends of navigation menu and toast notifications for the smaller display and button/serial input. Record the actual board revision and input mapping before declaring general support or closing #7. Preserve the existing CYD examples.
+Adapt and hardware-test both backends of toast notifications for the smaller display and button/serial input. Record the actual board revision and input mapping before declaring general support or closing #7. Preserve the existing CYD examples.
