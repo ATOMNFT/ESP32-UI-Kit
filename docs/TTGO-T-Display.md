@@ -1,6 +1,6 @@
 # Original TTGO T-Display validation (#7)
 
-**Status:** development examples; hardware validation pending. These sketches target the original ESP32 T-Display with 135 × 240 ST7789, not T-Display S3 or other variants.
+**Status:** development examples; TFT gauge targeted hardware testing completed with minor flicker; LVGL gauge and remaining widgets pending. These sketches target the original ESP32 T-Display with 135 × 240 ST7789, not T-Display S3 or other variants.
 
 ## Setup
 
@@ -25,6 +25,14 @@ For each example:
 - Run for at least one minute and log board/core/library versions and observations.
 
 TFT only: send `d` then `b` repeatedly in Serial Monitor; check that direct mode reports 0 bytes, buffered mode reports 9,920 bytes, and both render correctly. Note any flicker separately. If allocation falls back to direct, report it rather than assuming buffered mode passed.
+
+## Maintainer-reported results — 2026-12-19
+
+- TFT gauge: boot and 240 × 135 landscape confirmed; entire gauge centered and visible, threshold colors correct.
+- Serial mode switching confirmed: buffered mode 9,920 nominal pixel bytes, direct mode 0 bytes, then buffered mode restored.
+- Buffered mode exhibits a tiny amount of flicker; direct mode exhibits more noticeable color/redraw artifacts. Buffered mode remains the preferred renderer.
+- [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50545291906) passed for the implementation commit.
+- LVGL gauge hardware test, extended runtime and exact local toolchain versions remain unreported.
 
 ## Later stages
 
