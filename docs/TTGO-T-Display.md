@@ -59,7 +59,7 @@ Test both examples at 115200 baud:
 - Maintainer confirmed the display, transitions and held-button behavior looked good in response to the targeted checks.
 - [Arduino compilation](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50546640304) passed for the new examples. Maintainer subsequently reported the LVGL version working great as well; individual LVGL long-hold and rapid-press checks were not separately reported.
 
-## Stage 3 — navigation menu (hardware tests pending)
+## Stage 3 — navigation menu (TFT and LVGL tested)
 
 Examples: `NavigationMenu_TDisplay_TFT` and `NavigationMenu_TDisplay_LVGL`. Three visible rows (224 × 28 each) and seven menu items, with existing widget navigation, scrolling and activation callbacks. TFT nominal row buffer is 12,544 bytes (direct fallback 0); LVGL partial RGB565 display buffer is 9,600 bytes.
 
@@ -82,6 +82,12 @@ Test both at 115200 baud:
 - Try short presses during scrolling and rapid separate presses (allow debounce time); note any missed/duplicate events or resets.
 - TFT: switch between `d` and `b` while scrolling; expect 0 and 12,544 bytes respectively, and no selection reset; compare flicker. LVGL: verify native scrolling with animation enabled and instant scrolling with animation disabled.
 - Note behavior and toolchain versions after running at least one minute.
+
+### Maintainer-reported navigation results — 2026-12-19
+
+- Maintainer reports both TFT and LVGL navigation examples did great on the original T-Display after the requested hardware tests.
+- Individual button hold, wrap, rendering-mode and extended-run results were not separately logged.
+- [Arduino compilation](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50549304122) passed for the implementation commit.
 
 ## Later stages
 
