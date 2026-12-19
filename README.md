@@ -29,7 +29,7 @@
 |---|---|---|---|---|
 | 001 | Animated Toggle | Library class + example | Library class + new example | CYD tested |
 | 002 | Navigation Menu | Library class + examples | Library class + examples | CYD tested |
-| 003 | Animated Radial Gauge | Library class + example | Library class + example | CYD tested |
+| 003 | Animated Radial Gauge | Library class + example | Library class + example | CYD tested baseline; TFT buffer update pending hardware regression |
 | 004 | Toast Notification System | Library class + example | Library class + example | CYD tested |
 | 005 | Scrolling Graph | Planned | Planned | Roadmap |
 | 006 | Touch Slider | Planned | Planned | Roadmap |
@@ -149,7 +149,7 @@ See [Toast integration and test guide](docs/Toast.md) and the `Toast_TFT` / `Toa
 
 See [Known limitations and development backlog](KNOWN_LIMITATIONS.md) for tracked improvements.
 
-- TFT radial gauge: check the return value of `begin()`; its RGB565 sprite needs contiguous heap memory (about 61 KB at radius 85). No fallback is provided for the gauge.
+- TFT radial gauge: check `begin()` for invalid geometry. The RGB565 band buffer reduces nominal sprite storage from 60,552 to 13,920 bytes at radius 85 (77% less); if allocation fails, drawing falls back to the TFT directly. Use `isBuffered()` and `bufferBytes()` to inspect the mode. Direct drawing may flicker and resets the viewport/text settings; reserve the gauge rectangle on a full-screen viewport. See [TFT gauge validation](docs/TFTGauge.md) for the hardware checklist.
 - TFT navigation menu: check `begin()`; the sprite is optional and direct drawing is used if allocation fails.
 - Keep widget sizes and coordinates within the display and provide valid positive dimensions and finite gauge ranges. Use finite thresholds.
 - LVGL gauge: call `end()` before recreating the gauge or deleting its parent. The widget does not track external parent deletion.
@@ -166,6 +166,7 @@ ESP32-UI-Kit/
 │   ├── ATOMNFT_TFT.h      # TFT_eSPI widgets
 │   ├── ATOMNFT_LVGL.h     # LVGL v9 widgets
 │   ├── GaugeModel.h       # Shared gauge state/animation
+│   ├── TFTGauge.h         # RGB565 bands and direct fallback
 │   ├── MenuModel.h        # Shared navigation model
 │   ├── TFTToggle.h        # TFT-only toggle widget
 │   ├── LVGLToggle.h       # LVGL-only toggle widget

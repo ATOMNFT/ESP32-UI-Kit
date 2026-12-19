@@ -15,6 +15,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  gauge-regression:
+    name: TFT gauge allocation and rendering regression
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run host regression
+        run: |
+          g++ -std=c++11 -Wall -Wextra -Werror -I tests/tft_gauge/stubs -I src tests/tft_gauge/test_gauge.cpp -o /tmp/tft-gauge-test
+          /tmp/tft-gauge-test
+
   discover:
     name: Discover Arduino examples
     runs-on: ubuntu-24.04

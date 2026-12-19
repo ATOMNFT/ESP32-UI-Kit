@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Optimize TFT radial gauge using RGB565 bands (13,920 vs 60,552 nominal sprite bytes at radius 85), automatic direct fallback, explicit mode selection and host regression testing (#3). CYD visual validation pending.
+
 - Add Arduino CLI CI for all discovered CYD examples (TFT and LVGL), with pinned dependencies and runner-local display configuration (#4).
 
 - Add #004 Toast Notifications: shared FIFO/timing model, TFT and LVGL classes, two CYD examples and illustrative preview.
