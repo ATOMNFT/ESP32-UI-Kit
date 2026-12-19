@@ -16,7 +16,7 @@ All ten Arduino examples passed maintainer hardware regression testing on the ES
 |---|---|---|---|
 | ESP32-C3 Super Mini ST7789 not validated | Board-specific compilation and hardware tests | [#5](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/5) | Medium |
 | LilyGO T-Embed not validated | Board-specific compilation and hardware tests | [#6](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/6) | Medium |
-| TTGO T-Display not validated | Dedicated gauge examples and board-specific CI configuration added; [hardware tests](docs/TTGO-T-Display.md) pending, then adapt remaining widgets | [#7](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/7) | Medium |
+| TTGO T-Display not validated | Dedicated gauge and animated toggle examples with board-specific CI; [partial hardware testing](docs/TTGO-T-Display.md), remaining widgets pending | [#7](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/7) | Medium |
 
 ## Integration cautions
 

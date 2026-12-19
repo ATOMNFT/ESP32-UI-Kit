@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add original TTGO T-Display TFT and LVGL animated toggle examples with debounced onboard GPIO0/GPIO35 buttons and serial state feedback (#7). Hardware validation pending.
+
 - Add separate TFT and LVGL radial gauge examples for the original 240 × 135 TTGO T-Display, board-specific CI setup and a hardware validation checklist (#7). Hardware validation pending; existing CYD examples and core widgets are unchanged.
 
 ## 0.2.0 — 2026-12-19

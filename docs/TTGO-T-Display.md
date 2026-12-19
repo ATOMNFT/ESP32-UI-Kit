@@ -34,6 +34,25 @@ TFT only: send `d` then `b` repeatedly in Serial Monitor; check that direct mode
 - [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50545291906) passed for the implementation commit.
 - LVGL gauge: maintainer reports smoother animation than TFT. Centering, clipping, threshold colors, extended runtime and exact local toolchain versions are not yet explicitly confirmed.
 
+## Stage 2 — animated toggle (hardware tests pending)
+
+Examples: `AnimatedToggle_TDisplay_TFT` and `AnimatedToggle_TDisplay_LVGL`. Both use the original board's two active-low buttons and display demo states only (no actual Wi-Fi/alert operations).
+
+| GPIO | Action | Initial state |
+|---|---|---|
+| 0 | Toggle WiFi demo | OFF |
+| 35 | Toggle Alerts demo | ON |
+
+The [official original T-Display pinout](https://wiki.lilygo.cc/products/t-display-series/t-display/) identifies the two GPIOs. GPIO0 uses `INPUT_PULLUP`; GPIO35 is input-only and relies on the board's external pull-up. Release GPIO0 while resetting or uploading because it is a boot strap. Each example uses a 30 ms nonblocking debounce and one state change per press. No extra button library or touch driver is required.
+
+Test both examples at 115200 baud:
+- Verify both toggles and labels fit on the 240 × 135 display.
+- Press GPIO0, then GPIO35; confirm only the corresponding toggle changes and prints a single state callback.
+- Hold each for two seconds: no repeats. Release and press again: one new callback.
+- Try rapid separate presses (allow 30 ms for each press/release), both buttons together, and alternating presses during animation.
+- Observe animation, colors, clipping, responsiveness and flicker; compare TFT with LVGL. Run for at least one minute and note resets.
+- Initial serial output reports OFF for WiFi and ON for Alerts; verify that pressing either button changes only its demo state.
+
 ## Later stages
 
-Adapt and hardware-test both backends of toggle, navigation menu and toast notifications for the smaller display and button/serial input. Record the actual board revision and input mapping before declaring general support or closing #7. Preserve the existing CYD examples.
+Adapt and hardware-test both backends of navigation menu and toast notifications for the smaller display and button/serial input. Record the actual board revision and input mapping before declaring general support or closing #7. Preserve the existing CYD examples.
