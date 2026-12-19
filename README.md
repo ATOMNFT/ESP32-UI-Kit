@@ -155,7 +155,7 @@ See [Known limitations and development backlog](KNOWN_LIMITATIONS.md) for tracke
 - LVGL gauge: call `end()` before recreating the gauge or deleting its parent. The widget does not track external parent deletion.
 - Configure `lv_conf.h` for LVGL v9, enabling switch, arc, label and button widgets and RGB565 for the supplied CYD examples.
 - Example touch calibration is CYD-specific. External button and encoder drivers are not included.
-- Exact dependency patch versions and automated CI compilation have not been independently verified. Hardware testing is maintainer-reported.
+- Automated compilation uses the pinned dependency versions documented below. Check the Actions run before treating a change as compile-verified. Hardware testing is maintainer-reported.
 
 ## Repository layout
 
@@ -185,6 +185,22 @@ ESP32-UI-Kit/
 ├── CHANGELOG.md
 └── LICENSE
 ```
+
+## Automated Arduino compilation
+
+The [Arduino compilation workflow](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/workflows/arduino-compile.yml) runs on pushes and pull requests targeting `main` or `dev`. It discovers every Arduino example (including future examples) and compiles each as a separate job. The primary sketch must match its folder name. Use the `_LVGL` suffix for LVGL examples.
+
+| CI dependency | Pinned version |
+|---|---|
+| Arduino CLI | 1.2.2 |
+| Arduino-ESP32 | 3.0.7 |
+| TFT_eSPI | 2.5.43 |
+| XPT2046_Touchscreen | 1.4.0 |
+| LVGL (LVGL jobs only) | 9.2.2 |
+
+CI uses ESP32 Dev Module (`esp32:esp32:esp32`) and the CYD ILI9341 setup with HSPI display and separate VSPI touch; LVGL uses RGB565. Display and LVGL configuration is created in the runner's temporary sketchbook, not in the checked-out library. For local reproduction, see the dependency and setup steps in [the workflow](.github/workflows/arduino-compile.yml).
+
+Compilation checks do not replace board testing, validate touch calibration, or establish support for other hardware. See individual Actions job logs for errors and memory-use reports.
 
 ## Development workflow
 
