@@ -1,6 +1,6 @@
 # #004 Toast Notifications
 
-Standalone prototypes passed maintainer CYD testing (TFT fix on ESP32 core 2.0.10; LVGL v9). Integrated classes and all eight existing examples subsequently passed maintainer CYD hardware regression testing on 2026-12-14 (10/10). Independent CI compilation and other boards remain unverified.
+Standalone prototypes passed maintainer CYD testing (TFT fix on ESP32 core 2.0.10; LVGL v9). Integrated classes and all eight existing examples subsequently passed maintainer CYD hardware regression testing on 2026-12-14 (10/10). Both integrated examples are covered by the passing automated Arduino compilation workflow. Other boards remain unverified.
 
 Use `ATOMNFT::TFT::ToastQueue toasts(tft)` or `ATOMNFT::LVGL::ToastQueue toasts`. Call `begin()` after TFT initialization or `begin(parent)` after LVGL initialization; check the return value. Then `toasts.push(ATOMNFT::ToastKind::Success, "Settings saved", 2500)` and `toasts.update(millis())` each loop. LVGL also requires its timer handler. TFT input adapter calls `hit(x,y)` then `dismiss(now)` on a new touch. LVGL handles touch internally.
 

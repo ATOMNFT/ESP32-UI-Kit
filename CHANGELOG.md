@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-12-19
 
 - Reduce TFT navigation menu sprite storage by 75% in the four-row CYD demo (25,536 vs 102,144 bytes), crop scrolling row transfers and avoid full-menu clears for selection-only updates. Maintainer retest on CYD confirmed the smaller sprite allocates, buffered scrolling beyond row four is smooth and flicker-free, and direct-to-buffered switching works.
 
@@ -12,6 +12,8 @@
 
 - Add #004 Toast Notifications: shared FIFO/timing model, TFT and LVGL classes, two CYD examples and illustrative preview.
 - Maintainer confirmed both integrated toast examples and all eight existing examples pass CYD hardware regression testing on 2026-12-14 (10/10).
+
+- Automated compilation of all ten examples and host regression tests passed on the development branch after the TFT optimizations.
 
 ## 0.1.0 — 2026-12-08
 

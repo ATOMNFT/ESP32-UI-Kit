@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-CYD%20tested-22C55E" alt="CYD tested">
-  <img src="https://img.shields.io/badge/version-v0.1.0-0891B2" alt="Version v0.1.0">
+  <img src="https://img.shields.io/badge/version-v0.2.0-0891B2" alt="Version v0.2.0">
   <img src="https://img.shields.io/badge/ESP32-Arduino-006F86" alt="ESP32 Arduino">
   <img src="https://img.shields.io/badge/TFT__eSPI-2.5.x-1185A5" alt="TFT eSPI 2.5">
   <img src="https://img.shields.io/badge/LVGL-v9.2.x-1185A5" alt="LVGL 9">
@@ -12,7 +12,7 @@
 <p align="center"><strong>Build interfaces, not boilerplate.</strong><br>Reusable display widgets and example sketches for ESP32 projects using <strong>TFT_eSPI</strong> and <strong>LVGL v9</strong>.</p>
 
 > [!NOTE]
-> **v0.1.0:** All eight examples were compiled, uploaded and confirmed working by the maintainer on the ESP32-2432S028R CYD, including regression testing on the updated library. Other boards are not yet validated. Gallery images are illustrative UI mockups, not hardware screenshots.
+> **v0.2.0:** All ten examples passed maintainer CYD regression testing on December 14, 2026. Subsequent TFT gauge and menu optimizations passed targeted CYD retesting. Arduino CI compiles all ten examples with pinned dependencies and includes host regression tests. Other boards are not yet validated. Gallery images are illustrative UI mockups, not hardware screenshots.
 
 ## Component gallery
 
@@ -59,7 +59,7 @@ Configure `TFT_eSPI/User_Setup.h` (or a selected custom setup) for your actual b
 ### 1. Get the library
 
 1. Open the [GitHub releases page](https://github.com/ATOMNFT/ESP32-UI-Kit/releases).
-2. Download the source ZIP for v0.1.0 once published, or download the `dev` branch ZIP for the release candidate.
+2. Download the source ZIP for v0.2.0 from Releases once published, or use the `dev` branch ZIP for development testing.
 3. In Arduino IDE, choose **Sketch → Include Library → Add .ZIP Library** and select the downloaded ZIP.
 4. Install only the framework libraries required by the sketch you intend to build.
 
@@ -141,7 +141,7 @@ For full board setup, see the [TFT gauge example](https://github.com/ATOMNFT/ESP
 
 Keep menu item arrays, label strings and widget instances alive for the lifetime of the UI. For LVGL widgets call `end()` before deleting or replacing their parent; do not call widget methods after the parent is deleted. Run LVGL calls on the LVGL/UI thread. TFT menus animate selection colors and vertical scrolling at up to approximately 30 FPS; LVGL menus animate scrolling natively. TFT row taps select and a separate activation confirms; LVGL row taps select and activate. All ten examples passed maintainer regression testing on CYD on December 14, 2026.
 
-### Toast notifications (dev)
+### Toast notifications
 
 See [Toast integration and test guide](docs/Toast.md) and the `Toast_TFT` / `Toast_LVGL` examples. Both standalone and integrated toast examples passed maintainer CYD testing. All ten examples passed regression testing on December 14, 2026.
 
@@ -181,7 +181,9 @@ ESP32-UI-Kit/
 │   ├── RadialGauge_LVGL/
 │   ├── AnimatedToggle_LVGL/
 │   ├── NavigationMenu_TFT/
-│   └── NavigationMenu_LVGL/
+│   ├── NavigationMenu_LVGL/
+│   ├── Toast_TFT/
+│   └── Toast_LVGL/
 ├── library.properties
 ├── CHANGELOG.md
 └── LICENSE
