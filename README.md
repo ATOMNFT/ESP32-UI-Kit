@@ -28,7 +28,7 @@
 | # | Component | TFT_eSPI | LVGL v9 | Current maturity |
 |---|---|---|---|---|
 | 001 | Animated Toggle | Library class + example | Library class + new example | CYD tested |
-| 002 | Navigation Menu | Library class + examples | Library class + examples | CYD tested baseline; TFT animation update pending hardware regression |
+| 002 | Navigation Menu | Library class + examples | Library class + examples | CYD tested (updated TFT buffered animation confirmed) |
 | 003 | Animated Radial Gauge | Library class + example | Library class + example | CYD tested (optimized TFT modes confirmed) |
 | 004 | Toast Notification System | Library class + example | Library class + example | CYD tested |
 | 005 | Scrolling Graph | Planned | Planned | Roadmap |
@@ -150,7 +150,7 @@ See [Toast integration and test guide](docs/Toast.md) and the `Toast_TFT` / `Toa
 See [Known limitations and development backlog](KNOWN_LIMITATIONS.md) for tracked improvements.
 
 - TFT radial gauge: check `begin()` for invalid geometry. The RGB565 band buffer reduces nominal sprite storage from 60,552 to 13,920 bytes at radius 85 (77% less); if allocation fails, drawing falls back to the TFT directly. Use `isBuffered()` and `bufferBytes()` to inspect the mode. Direct drawing may flicker and resets the viewport/text settings; reserve the gauge rectangle on a full-screen viewport. The maintainer confirmed smooth buffered animation, correct direct rendering with minor flicker, and repeated mode switching on CYD. See [TFT gauge validation](docs/TFTGauge.md).
-- TFT navigation menu: check `begin()` for invalid geometry; the reusable RGB565 row sprite uses 25,536 nominal pixel bytes in the four-row CYD examples (75% less than the original full-menu sprite). It automatically falls back to direct drawing if allocation fails. Selection-only changes repaint only affected rows. Direct scrolling may flicker and resets the viewport/text settings. Set `style.duration` to customize timing or zero for instant updates. See [TFT menu validation](docs/TFTMenu.md).
+- TFT navigation menu: check `begin()` for invalid geometry; the reusable RGB565 row sprite uses 25,536 nominal pixel bytes in the four-row CYD examples (75% less than the original full-menu sprite). It automatically falls back to direct drawing if allocation fails. Selection-only changes repaint only affected rows. The maintainer confirmed smooth, flicker-free buffered scrolling beyond the fourth row and successful mode switching on CYD. Direct scrolling may flicker and resets the viewport/text settings. Set `style.duration` to customize timing or zero for instant updates. See [TFT menu validation](docs/TFTMenu.md).
 - Keep widget sizes and coordinates within the display and provide valid positive dimensions and finite gauge ranges. Use finite thresholds.
 - LVGL gauge: call `end()` before recreating the gauge or deleting its parent. The widget does not track external parent deletion.
 - Configure `lv_conf.h` for LVGL v9, enabling switch, arc, label and button widgets and RGB565 for the supplied CYD examples.

@@ -22,3 +22,6 @@ Upload either `NavigationMenu_TFT` (220 ms) or `AnimatedMenu_TFT` (300 ms). Use 
 5. Run regression examples before merging.
 
 Forced direct mode tests the allocation-failure rendering path on hardware without deliberately exhausting heap; automatic allocation failure is injected by the host regression.
+
+## Maintainer hardware result
+The CYD initially reported direct mode with the full-menu sprite and visible flicker. With the row-buffer implementation, the maintainer reported 25,536 bytes in RGB565 buffered mode, zero bytes when forced direct, successful mode switching, a selection callback, animation enable/disable, and smooth scrolling beyond the fourth menu item without flicker in buffered mode. Direct-mode scrolling smoothness was not independently confirmed. GitHub Actions run [5](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50540735579) completed successfully (all ten Arduino examples and host regressions).

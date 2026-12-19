@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- Reduce TFT navigation menu sprite storage by 75% in the four-row CYD demo (25,536 vs 102,144 bytes), crop scrolling row transfers and avoid full-menu clears for selection-only updates. Addresses direct-mode flicker reported during #2 CYD validation; updated hardware retest pending.
+- Reduce TFT navigation menu sprite storage by 75% in the four-row CYD demo (25,536 vs 102,144 bytes), crop scrolling row transfers and avoid full-menu clears for selection-only updates. Maintainer retest on CYD confirmed the smaller sprite allocates, buffered scrolling beyond row four is smooth and flicker-free, and direct-to-buffered switching works.
 
-- Add nonblocking TFT navigation selection-color and vertical scrolling transitions, configurable duration, rendered-frame touch mapping, and direct-renderer regression tests (#2). CYD hardware regression pending.
+- Add nonblocking TFT navigation selection-color and vertical scrolling transitions, configurable duration, rendered-frame touch mapping, and direct-renderer regression tests (#2). Maintainer confirmed selection callback, animation controls and updated buffered scrolling on CYD.
 
 - Optimize TFT radial gauge using RGB565 bands (13,920 vs 60,552 nominal sprite bytes at radius 85), automatic direct fallback, explicit mode selection and host regression testing (#3). Maintainer confirmed smooth buffered rendering, correct direct rendering with minor flicker, and repeated mode changes on CYD.
 
