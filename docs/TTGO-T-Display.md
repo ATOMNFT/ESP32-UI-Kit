@@ -1,0 +1,31 @@
+# Original TTGO T-Display validation (#7)
+
+**Status:** development examples; hardware validation pending. These sketches target the original ESP32 T-Display with 135 × 240 ST7789, not T-Display S3 or other variants.
+
+## Setup
+
+- Select the board matching your original T-Display in Arduino IDE (CI uses the generic ESP32 Dev Module target).
+- In your own TFT_eSPI library select only `User_Setups/Setup25_TTGO_T_Display.h` in `User_Setup_Select.h`, or an equivalent known-working setup. Back up your current selection first. Do not change the UI Kit source.
+- Standard Setup25 uses MOSI 19, SCLK 18, CS 5, DC 16, RST 23 and backlight GPIO 4 (active HIGH), with ST7789, 135 × 240 and CGRAM offsets. Confirm against your hardware/configuration.
+- Landscape rotation 1 must report 240 × 135 on Serial at 115200 baud. No XPT2046 touch controller is required.
+- TFT_eSPI 2.5.x, plus LVGL 9.2.x for the LVGL sketch; configure LVGL for RGB565 as in the CYD examples. CI uses pinned versions and copies Setup25 only for folder names containing `_TDisplay_`.
+- If using separate Arduino sketchbooks, install the development library into the intended sketchbook only. Restore the CYD TFT_eSPI setup when returning to CYD projects.
+
+## Stage 1 — radial gauge
+
+| Example | Configuration |
+|---|---|
+| `RadialGauge_TDisplay_TFT` | Radius 60, centered, 9,920 nominal RGB565 band bytes; direct fallback uses 0 pixel-buffer bytes |
+| `RadialGauge_TDisplay_LVGL` | Diameter 120, 240 × 20 RGB565 partial display buffer (9,600 bytes) |
+
+For each example:
+- Compile and upload.
+- Verify the display is 240 × 135, properly oriented, and the gauge is centered without clipping or incorrect colors.
+- Confirm values animate continuously, change threshold colors, and wrap around the 0–100 range without resets.
+- Run for at least one minute and log board/core/library versions and observations.
+
+TFT only: send `d` then `b` repeatedly in Serial Monitor; check that direct mode reports 0 bytes, buffered mode reports 9,920 bytes, and both render correctly. Note any flicker separately. If allocation falls back to direct, report it rather than assuming buffered mode passed.
+
+## Later stages
+
+Adapt and hardware-test both backends of toggle, navigation menu and toast notifications for the smaller display and button/serial input. Record the actual board revision and input mapping before declaring general support or closing #7. Preserve the existing CYD examples.

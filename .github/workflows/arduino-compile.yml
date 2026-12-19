@@ -97,12 +97,16 @@ jobs:
           arduino-cli version
           arduino-cli core list
           arduino-cli lib list
-      - name: Configure CYD display and LVGL
+      - name: Configure example-specific display and LVGL
         run: |
           set -euo pipefail
           libs="$RUNNER_TEMP/arduino-sketchbook/libraries"
           # CI-only setup; never edits the checked-out library or a user's IDE.
           test -d "$libs/TFT_eSPI"
+          if [[ "$SKETCH" == *_TDisplay_* ]]; then
+            # Use the original 135x240 ST7789 setup shipped by the pinned library.
+            cp "$libs/TFT_eSPI/User_Setups/Setup25_TTGO_T_Display.h" "$libs/TFT_eSPI/User_Setup.h"
+          else
           cat > "$libs/TFT_eSPI/User_Setup.h" <<'EOF'
           #define ILI9341_DRIVER
           #define TFT_MISO 12
@@ -126,6 +130,7 @@ jobs:
           #define LOAD_GFXFF
           #define SMOOTH_FONT
           EOF
+          fi
           if [[ "$SKETCH" == *_LVGL ]]; then
             test -d "$libs/lvgl"
             # LVGL looks for lv_conf.h alongside its library directory.

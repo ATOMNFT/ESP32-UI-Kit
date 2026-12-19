@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add separate TFT and LVGL radial gauge examples for the original 240 × 135 TTGO T-Display, board-specific CI setup and a hardware validation checklist (#7). Hardware validation pending; existing CYD examples and core widgets are unchanged.
+
 ## 0.2.0 — 2026-12-19
 
 - Reduce TFT navigation menu sprite storage by 75% in the four-row CYD demo (25,536 vs 102,144 bytes), crop scrolling row transfers and avoid full-menu clears for selection-only updates. Maintainer retest on CYD confirmed the smaller sprite allocates, buffered scrolling beyond row four is smooth and flicker-free, and direct-to-buffered switching works.
