@@ -34,7 +34,7 @@ TFT only: send `d` then `b` repeatedly in Serial Monitor; check that direct mode
 - [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50545291906) passed for the implementation commit.
 - LVGL gauge: maintainer reports smoother animation than TFT. Centering, clipping, threshold colors, extended runtime and exact local toolchain versions are not yet explicitly confirmed.
 
-## Stage 2 — animated toggle (hardware tests pending)
+## Stage 2 — animated toggle (TFT tested; LVGL pending)
 
 Examples: `AnimatedToggle_TDisplay_TFT` and `AnimatedToggle_TDisplay_LVGL`. Both use the original board's two active-low buttons and display demo states only (no actual Wi-Fi/alert operations).
 
@@ -52,6 +52,12 @@ Test both examples at 115200 baud:
 - Try rapid separate presses (allow 30 ms for each press/release), both buttons together, and alternating presses during animation.
 - Observe animation, colors, clipping, responsiveness and flicker; compare TFT with LVGL. Run for at least one minute and note resets.
 - Initial serial output reports OFF for WiFi and ON for Alerts; verify that pressing either button changes only its demo state.
+
+### Maintainer-reported toggle results — 2026-12-19
+
+- TFT: 240 × 135 boot, both GPIO0 and GPIO35 button callbacks, independent ON/OFF transitions and return to initial states confirmed via Serial.
+- Maintainer confirmed the display, transitions and held-button behavior looked good in response to the targeted checks.
+- [Arduino compilation](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50546640304) passed for the new examples. LVGL hardware testing is pending.
 
 ## Later stages
 
