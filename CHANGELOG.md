@@ -2,13 +2,15 @@
 
 ## Unreleased
 
-- Add original TTGO T-Display TFT and LVGL toast examples with physical-button queue/dismiss actions, compact layouts and pending FIFO diagnostics (#7). Hardware validation pending.
+- Add original TTGO T-Display TFT and LVGL toast examples with physical-button queue/dismiss actions, compact layouts and pending FIFO diagnostics (#7). Maintainer-reported hardware testing passed; see the T-Display validation guide for qualifications.
 
-- Add original TTGO T-Display TFT and LVGL three-row navigation menu examples with debounced short-press movement, long-press activation and serial diagnostics (#7). Hardware validation pending.
+- Add original TTGO T-Display TFT and LVGL three-row navigation menu examples with debounced short-press movement, long-press activation and serial diagnostics (#7). Maintainer-reported hardware testing passed; see the T-Display validation guide for qualifications.
 
-- Add original TTGO T-Display TFT and LVGL animated toggle examples with debounced onboard GPIO0/GPIO35 buttons and serial state feedback (#7). Hardware validation pending.
+- Add original TTGO T-Display TFT and LVGL animated toggle examples with debounced onboard GPIO0/GPIO35 buttons and serial state feedback (#7). Maintainer-reported hardware testing passed; see the T-Display validation guide for qualifications.
 
-- Add separate TFT and LVGL radial gauge examples for the original 240 × 135 TTGO T-Display, board-specific CI setup and a hardware validation checklist (#7). Hardware validation pending; existing CYD examples and core widgets are unchanged.
+- Add separate TFT and LVGL radial gauge examples for the original 240 × 135 TTGO T-Display, board-specific CI setup and a hardware validation checklist (#7). Maintainer-reported hardware testing completed with minor TFT gauge flicker; existing CYD examples and core widgets are unchanged.
+
+- All eight original TTGO T-Display examples tested by maintainer; Arduino CI passed all 18 examples. Exact local hardware/toolchain revisions and selected detailed observations were not separately reported.
 
 ## 0.2.0 — 2026-12-19
 

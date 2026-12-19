@@ -1,6 +1,6 @@
 # Original TTGO T-Display validation (#7)
 
-**Status:** development examples; TFT gauge targeted hardware testing completed with minor flicker; LVGL gauge running with smoother animation reported; remaining checks and widgets pending. These sketches target the original ESP32 T-Display with 135 × 240 ST7789, not T-Display S3 or other variants.
+**Status:** all eight development examples have maintainer-reported hardware testing on the original T-Display; all 18 examples passed the implementation's Arduino CI. TFT gauge minor flicker and direct redraw artifacts remain known limitations. Some individual checklist observations and exact hardware/toolchain revisions were not separately logged. These sketches target the original ESP32 T-Display with 135 × 240 ST7789, not T-Display S3 or other variants.
 
 ## Setup
 
@@ -89,7 +89,7 @@ Test both at 115200 baud:
 - Individual button hold, wrap, rendering-mode and extended-run results were not separately logged.
 - [Arduino compilation](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50549304122) passed for the implementation commit.
 
-## Stage 4 — toast notifications (hardware tests pending)
+## Stage 4 — toast notifications (TFT and LVGL tested)
 
 Examples: `Toast_TDisplay_TFT` and `Toast_TDisplay_LVGL`. Centered 224 × 48 toast at y=8, separate title/status area and 30 ms debounced buttons. LVGL display buffer: 9,600 bytes. TFT retains its direct drawing implementation.
 
@@ -107,6 +107,12 @@ Test both at 115200 baud:
 - Hold either button; verify one request per press and normal operation after release. Try dismissal when idle; no crash or change expected.
 - Watch title/status area for stale pixels, flicker and clipping; verify pending counts return to zero. Run for one minute and record observations.
 
-## Completion
+### Maintainer-reported toast results — 2026-12-19
 
-Record actual board revision, IDE/core/library versions and outstanding hardware checklist results before declaring general support or closing #7. Preserve existing CYD examples and core widgets.
+- Maintainer reports that both TFT and LVGL toast examples passed and everything appears good after the requested hardware tests.
+- Individual queue overflow, timing and extended-run observations were not separately logged.
+- [Arduino compilation](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50552333928) passed for the implementation commit.
+
+## Completion status
+
+All four components have now been tested on the maintainer's original 240 × 135 TTGO T-Display (eight dedicated examples). The exact board revision and local IDE/core/library versions have not been reported. The examples are ready for review with these limitations recorded; do not infer support for other T-Display variants or unreported checklist items. Preserve existing CYD examples and core widgets.

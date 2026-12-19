@@ -12,7 +12,7 @@
 <p align="center"><strong>Build interfaces, not boilerplate.</strong><br>Reusable display widgets and example sketches for ESP32 projects using <strong>TFT_eSPI</strong> and <strong>LVGL v9</strong>.</p>
 
 > [!NOTE]
-> **v0.2.0:** All ten examples passed maintainer CYD regression testing on December 14, 2026. Subsequent TFT gauge and menu optimizations passed targeted CYD retesting. Arduino CI compiles the examples with pinned dependencies and includes host regression tests. Other boards are not yet validated. Gallery images are illustrative UI mockups, not hardware screenshots.
+> **v0.2.0:** All ten examples passed maintainer CYD regression testing on December 14, 2026. Subsequent TFT gauge and menu optimizations passed targeted CYD retesting. Arduino CI compiles the examples with pinned dependencies and includes host regression tests. The v0.2.0 release was validated on CYD; development-only original TTGO T-Display examples have since passed maintainer-reported testing. Gallery images are illustrative UI mockups, not hardware screenshots.
 
 ## Component gallery
 
@@ -38,7 +38,7 @@ The goal is to offer **modular interfaces, nonblocking animation, configurable s
 
 ## Hardware support
 
-The initial examples focus on the **ESP32-2432S028R / CYD** (ILI9341, 320 × 240 landscape, XPT2046 touch). The library design also aims to support ST7789 boards, including ESP32-C3 Super Mini, LilyGO T-Embed and TTGO T-Display, but those variants are not yet validated. Development-only gauge, animated toggle, navigation menu and toast examples for the original 240 × 135 TTGO T-Display are available; see the [T-Display setup and validation guide](docs/TTGO-T-Display.md).
+The initial examples focus on the **ESP32-2432S028R / CYD** (ILI9341, 320 × 240 landscape, XPT2046 touch). On `dev`, eight dedicated examples for the original 240 × 135 TTGO T-Display (ST7789) across all four components passed maintainer-reported hardware testing. Minor TFT gauge flicker remains; see the [T-Display setup and validation guide](docs/TTGO-T-Display.md) for details and limitations. ESP32-C3 Super Mini, LilyGO T-Embed and other T-Display variants remain unvalidated.
 
 <details>
 <summary><strong>CYD reference pin configuration</strong></summary>
