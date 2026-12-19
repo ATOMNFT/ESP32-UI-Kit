@@ -1,0 +1,136 @@
+name: Arduino compilation
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arduino-compile-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  discover:
+    name: Discover Arduino examples
+    runs-on: ubuntu-24.04
+    outputs:
+      sketches: ${{ steps.examples.outputs.sketches }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build example matrix
+        id: examples
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          # Arduino requires the primary .ino filename to match its folder.
+          folders = sorted({p.parent for p in Path("examples").rglob("*.ino")})
+          if not folders:
+              raise SystemExit("No Arduino examples found")
+          sketches = []
+          for folder in folders:
+              primary = folder / (folder.name + ".ino")
+              if not primary.is_file():
+                  raise SystemExit(f"Missing primary sketch: {primary}")
+              sketches.append(folder.as_posix())
+          print("Examples:", *sketches, sep="\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print("sketches=" + json.dumps(sketches), file=output)
+          PY
+
+  compile:
+    name: Compile ${{ matrix.sketch }}
+    needs: discover
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        sketch: ${{ fromJSON(needs.discover.outputs.sketches) }}
+    env:
+      SKETCH: ${{ matrix.sketch }}
+      ESP32_CORE: '3.0.7'
+      TFT_ESPI_VERSION: '2.5.43'
+      TOUCH_VERSION: '1.4.0'
+      LVGL_VERSION: '9.2.2'
+      FQBN: esp32:esp32:esp32
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+        with:
+          version: '1.2.2'
+      - name: Install pinned ESP32 core and libraries
+        run: |
+          set -euo pipefail
+          arduino-cli config init
+          arduino-cli config set directories.user "$RUNNER_TEMP/arduino-sketchbook"
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install "esp32:esp32@$ESP32_CORE"
+          arduino-cli lib update-index
+          arduino-cli lib install "TFT_eSPI@$TFT_ESPI_VERSION" "XPT2046_Touchscreen@$TOUCH_VERSION"
+          # LVGL example names use the _LVGL suffix. Install it for those jobs only.
+          if [[ "$SKETCH" == *_LVGL ]]; then
+            arduino-cli lib install "lvgl@$LVGL_VERSION"
+          fi
+          arduino-cli version
+          arduino-cli core list
+          arduino-cli lib list
+      - name: Configure CYD display and LVGL
+        run: |
+          set -euo pipefail
+          libs="$RUNNER_TEMP/arduino-sketchbook/libraries"
+          # CI-only setup; never edits the checked-out library or a user's IDE.
+          test -d "$libs/TFT_eSPI"
+          cat > "$libs/TFT_eSPI/User_Setup.h" <<'EOF'
+          #define ILI9341_DRIVER
+          #define TFT_MISO 12
+          #define TFT_MOSI 13
+          #define TFT_SCLK 14
+          #define TFT_CS 15
+          #define TFT_DC 2
+          #define TFT_RST -1
+          #define TFT_BL 21
+          #define TFT_BACKLIGHT_ON HIGH
+          // Display uses HSPI; examples configure XPT2046 on VSPI (25/39/32/33).
+          #define USE_HSPI_PORT
+          #define SPI_FREQUENCY 40000000
+          #define SPI_READ_FREQUENCY 20000000
+          #define LOAD_GLCD
+          #define LOAD_FONT2
+          #define LOAD_FONT4
+          #define LOAD_FONT6
+          #define LOAD_FONT7
+          #define LOAD_FONT8
+          #define LOAD_GFXFF
+          #define SMOOTH_FONT
+          EOF
+          if [[ "$SKETCH" == *_LVGL ]]; then
+            test -d "$libs/lvgl"
+            # LVGL looks for lv_conf.h alongside its library directory.
+            cat > "$libs/lv_conf.h" <<'EOF'
+          #ifndef LV_CONF_H
+          #define LV_CONF_H
+          #define LV_COLOR_DEPTH 16
+          #define LV_USE_ARC 1
+          #define LV_USE_BUTTON 1
+          #define LV_USE_LABEL 1
+          #define LV_USE_SWITCH 1
+          #define LV_FONT_MONTSERRAT_14 1
+          #define LV_FONT_DEFAULT &lv_font_montserrat_14
+          #endif
+          EOF
+          fi
+      - name: Compile sketch
+        run: |
+          set -euo pipefail
+          arduino-cli compile --fqbn "$FQBN" --library "$GITHUB_WORKSPACE" "$SKETCH"
