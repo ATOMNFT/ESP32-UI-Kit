@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-19
 
 - Add original TTGO T-Display TFT and LVGL toast examples with physical-button queue/dismiss actions, compact layouts and pending FIFO diagnostics (#7). Maintainer-reported hardware testing passed; see the T-Display validation guide for qualifications.
 

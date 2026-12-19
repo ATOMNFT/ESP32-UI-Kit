@@ -1,6 +1,6 @@
 # Original TTGO T-Display validation (#7)
 
-**Status:** all eight development examples have maintainer-reported hardware testing on the original T-Display; all 18 examples passed the implementation's Arduino CI. TFT gauge minor flicker and direct redraw artifacts remain known limitations. Some individual checklist observations and exact hardware/toolchain revisions were not separately logged. These sketches target the original ESP32 T-Display with 135 × 240 ST7789, not T-Display S3 or other variants.
+**Status:** all eight v0.3.0 examples have maintainer-reported hardware testing on the original T-Display; all 18 examples passed the implementation's Arduino CI. TFT gauge minor flicker and direct redraw artifacts remain known limitations. Some individual checklist observations and exact hardware/toolchain revisions were not separately logged. These sketches target the original ESP32 T-Display with 135 × 240 ST7789, not T-Display S3 or other variants.
 
 ## Setup
 
@@ -115,4 +115,4 @@ Test both at 115200 baud:
 
 ## Completion status
 
-All four components have now been tested on the maintainer's original 240 × 135 TTGO T-Display (eight dedicated examples). The exact board revision and local IDE/core/library versions have not been reported. The examples are ready for review with these limitations recorded; do not infer support for other T-Display variants or unreported checklist items. Preserve existing CYD examples and core widgets.
+All four components have now been tested on the maintainer's original 240 × 135 TTGO T-Display (eight dedicated examples). The exact board revision and local IDE/core/library versions have not been reported. The v0.3.0 support claim is limited to these eight examples with these limitations recorded; do not infer support for other T-Display variants or unreported checklist items. Preserve existing CYD examples and core widgets.
