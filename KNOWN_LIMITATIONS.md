@@ -1,14 +1,19 @@
 # Known limitations and development backlog
 
-## v0.1.0 baseline
+## v0.2.0 validation
 
-All eight Arduino examples passed maintainer hardware and regression testing on the ESP32-2432S028R CYD. Other boards and automated compilation remain unverified.
+All ten Arduino examples passed maintainer hardware regression testing on the ESP32-2432S028R CYD on 2026-12-14. The later TFT gauge and menu optimizations passed targeted CYD retesting. Automated Arduino compilation and host regression tests are tracked in GitHub Actions. Other boards remain unverified.
+
+## Rendering limitations
+
+- TFT navigation menu: the four-row CYD demo uses a 25,536-byte RGB565 row buffer (75% smaller than the original full-menu sprite). Buffered scrolling was confirmed smooth and flicker-free on CYD; direct fallback may still flicker.
+- TFT radial gauge: the radius-85 demo uses a 13,920-byte RGB565 band buffer (77% smaller). Buffered animation was confirmed smooth; direct fallback may have minor flicker.
+- CI compilation is not a substitute for hardware testing.
+
+## Remaining hardware validation
 
 | Limitation | Planned improvement | Tracking | Suggested priority |
 |---|---|---|---|
-| TFT navigation redraws on selection changes | Nonblocking smooth row transitions | [#2](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/2) | Medium |
-| TFT radial gauge requires contiguous sprite memory (about 61 KB at radius 85) | Lower-memory rendering and graceful allocation fallback | [#3](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/3) | High |
-| No automated compilation checks | Arduino CI with pinned dependencies and board configuration | [#4](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/4) | High |
 | ESP32-C3 Super Mini ST7789 not validated | Board-specific compilation and hardware tests | [#5](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/5) | Medium |
 | LilyGO T-Embed not validated | Board-specific compilation and hardware tests | [#6](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/6) | Medium |
 | TTGO T-Display not validated | Board-specific compilation and hardware tests | [#7](https://github.com/ATOMNFT/ESP32-UI-Kit/issues/7) | Medium |
@@ -20,4 +25,4 @@ All eight Arduino examples passed maintainer hardware and regression testing on 
 - Call LVGL widget `end()` before deleting or replacing the parent; use the LVGL UI thread.
 - CYD touch calibration is board-specific. External button and encoder drivers are not included.
 
-The first three improvements are candidates for v0.2.0; hardware validation is planned for future releases. These are proposed priorities, not commitments. Update this document as issues are resolved and validated.
+Hardware validation is planned for future releases. These are proposed priorities, not commitments.

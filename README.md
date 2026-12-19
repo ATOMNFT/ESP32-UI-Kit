@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-CYD%20tested-22C55E" alt="CYD tested">
-  <img src="https://img.shields.io/badge/version-v0.1.0-0891B2" alt="Version v0.1.0">
+  <img src="https://img.shields.io/badge/version-v0.2.0-0891B2" alt="Version v0.2.0">
   <img src="https://img.shields.io/badge/ESP32-Arduino-006F86" alt="ESP32 Arduino">
   <img src="https://img.shields.io/badge/TFT__eSPI-2.5.x-1185A5" alt="TFT eSPI 2.5">
   <img src="https://img.shields.io/badge/LVGL-v9.2.x-1185A5" alt="LVGL 9">
@@ -12,7 +12,7 @@
 <p align="center"><strong>Build interfaces, not boilerplate.</strong><br>Reusable display widgets and example sketches for ESP32 projects using <strong>TFT_eSPI</strong> and <strong>LVGL v9</strong>.</p>
 
 > [!NOTE]
-> **v0.1.0:** All eight examples were compiled, uploaded and confirmed working by the maintainer on the ESP32-2432S028R CYD, including regression testing on the updated library. Other boards are not yet validated. Gallery images are illustrative UI mockups, not hardware screenshots.
+> **v0.2.0:** All ten examples passed maintainer CYD regression testing on December 14, 2026. Subsequent TFT gauge and menu optimizations passed targeted CYD retesting. Arduino CI compiles all ten examples with pinned dependencies and includes host regression tests. Other boards are not yet validated. Gallery images are illustrative UI mockups, not hardware screenshots.
 
 ## Component gallery
 
@@ -28,8 +28,8 @@
 | # | Component | TFT_eSPI | LVGL v9 | Current maturity |
 |---|---|---|---|---|
 | 001 | Animated Toggle | Library class + example | Library class + new example | CYD tested |
-| 002 | Navigation Menu | Library class + examples | Library class + examples | CYD tested |
-| 003 | Animated Radial Gauge | Library class + example | Library class + example | CYD tested |
+| 002 | Navigation Menu | Library class + examples | Library class + examples | CYD tested (updated TFT buffered animation confirmed) |
+| 003 | Animated Radial Gauge | Library class + example | Library class + example | CYD tested (optimized TFT modes confirmed) |
 | 004 | Toast Notification System | Library class + example | Library class + example | CYD tested |
 | 005 | Scrolling Graph | Planned | Planned | Roadmap |
 | 006 | Touch Slider | Planned | Planned | Roadmap |
@@ -59,7 +59,7 @@ Configure `TFT_eSPI/User_Setup.h` (or a selected custom setup) for your actual b
 ### 1. Get the library
 
 1. Open the [GitHub releases page](https://github.com/ATOMNFT/ESP32-UI-Kit/releases).
-2. Download the source ZIP for v0.1.0 once published, or download the `dev` branch ZIP for the release candidate.
+2. Download the source ZIP for v0.2.0 from Releases once published, or use the `dev` branch ZIP for development testing.
 3. In Arduino IDE, choose **Sketch → Include Library → Add .ZIP Library** and select the downloaded ZIP.
 4. Install only the framework libraries required by the sketch you intend to build.
 
@@ -136,12 +136,12 @@ For full board setup, see the [TFT gauge example](https://github.com/ATOMNFT/ESP
 ## Reusable widget examples
 
 - `AnimatedToggle_LVGL`: native LVGL switch with state callback.
-- `NavigationMenu_TFT`: reusable menu with `select`, `move`, `activate`, `input` and `update`; redraws on changes, with sprite allocation fallback.
+- `NavigationMenu_TFT`: reusable menu with `select`, `move`, `activate`, `input` and `update`; nonblocking selection and scroll animations, with sprite allocation fallback.
 - `NavigationMenu_LVGL`: reusable menu with native touch and animated scrolling; `move` and `activate` support external controls.
 
-Keep menu item arrays, label strings and widget instances alive for the lifetime of the UI. For LVGL widgets call `end()` before deleting or replacing their parent; do not call widget methods after the parent is deleted. Run LVGL calls on the LVGL/UI thread. TFT menus redraw on selection changes (no animated row transition); LVGL menus animate scrolling. TFT row taps select and a separate activation confirms; LVGL row taps select and activate. All ten examples passed maintainer regression testing on CYD on December 14, 2026.
+Keep menu item arrays, label strings and widget instances alive for the lifetime of the UI. For LVGL widgets call `end()` before deleting or replacing their parent; do not call widget methods after the parent is deleted. Run LVGL calls on the LVGL/UI thread. TFT menus animate selection colors and vertical scrolling at up to approximately 30 FPS; LVGL menus animate scrolling natively. TFT row taps select and a separate activation confirms; LVGL row taps select and activate. All ten examples passed maintainer regression testing on CYD on December 14, 2026.
 
-### Toast notifications (dev)
+### Toast notifications
 
 See [Toast integration and test guide](docs/Toast.md) and the `Toast_TFT` / `Toast_LVGL` examples. Both standalone and integrated toast examples passed maintainer CYD testing. All ten examples passed regression testing on December 14, 2026.
 
@@ -149,13 +149,13 @@ See [Toast integration and test guide](docs/Toast.md) and the `Toast_TFT` / `Toa
 
 See [Known limitations and development backlog](KNOWN_LIMITATIONS.md) for tracked improvements.
 
-- TFT radial gauge: check the return value of `begin()`; its RGB565 sprite needs contiguous heap memory (about 61 KB at radius 85). No fallback is provided for the gauge.
-- TFT navigation menu: check `begin()`; the sprite is optional and direct drawing is used if allocation fails.
+- TFT radial gauge: check `begin()` for invalid geometry. The RGB565 band buffer reduces nominal sprite storage from 60,552 to 13,920 bytes at radius 85 (77% less); if allocation fails, drawing falls back to the TFT directly. Use `isBuffered()` and `bufferBytes()` to inspect the mode. Direct drawing may flicker and resets the viewport/text settings; reserve the gauge rectangle on a full-screen viewport. The maintainer confirmed smooth buffered animation, correct direct rendering with minor flicker, and repeated mode switching on CYD. See [TFT gauge validation](docs/TFTGauge.md).
+- TFT navigation menu: check `begin()` for invalid geometry; the reusable RGB565 row sprite uses 25,536 nominal pixel bytes in the four-row CYD examples (75% less than the original full-menu sprite). It automatically falls back to direct drawing if allocation fails. Selection-only changes repaint only affected rows. The maintainer confirmed smooth, flicker-free buffered scrolling beyond the fourth row and successful mode switching on CYD. Direct scrolling may flicker and resets the viewport/text settings. Set `style.duration` to customize timing or zero for instant updates. See [TFT menu validation](docs/TFTMenu.md).
 - Keep widget sizes and coordinates within the display and provide valid positive dimensions and finite gauge ranges. Use finite thresholds.
 - LVGL gauge: call `end()` before recreating the gauge or deleting its parent. The widget does not track external parent deletion.
 - Configure `lv_conf.h` for LVGL v9, enabling switch, arc, label and button widgets and RGB565 for the supplied CYD examples.
 - Example touch calibration is CYD-specific. External button and encoder drivers are not included.
-- Exact dependency patch versions and automated CI compilation have not been independently verified. Hardware testing is maintainer-reported.
+- Automated compilation uses the pinned dependency versions documented below. Check the Actions run before treating a change as compile-verified. Hardware testing is maintainer-reported.
 
 ## Repository layout
 
@@ -166,6 +166,7 @@ ESP32-UI-Kit/
 │   ├── ATOMNFT_TFT.h      # TFT_eSPI widgets
 │   ├── ATOMNFT_LVGL.h     # LVGL v9 widgets
 │   ├── GaugeModel.h       # Shared gauge state/animation
+│   ├── TFTGauge.h         # RGB565 bands and direct fallback
 │   ├── MenuModel.h        # Shared navigation model
 │   ├── TFTToggle.h        # TFT-only toggle widget
 │   ├── LVGLToggle.h       # LVGL-only toggle widget
@@ -180,11 +181,29 @@ ESP32-UI-Kit/
 │   ├── RadialGauge_LVGL/
 │   ├── AnimatedToggle_LVGL/
 │   ├── NavigationMenu_TFT/
-│   └── NavigationMenu_LVGL/
+│   ├── NavigationMenu_LVGL/
+│   ├── Toast_TFT/
+│   └── Toast_LVGL/
 ├── library.properties
 ├── CHANGELOG.md
 └── LICENSE
 ```
+
+## Automated Arduino compilation
+
+The [Arduino compilation workflow](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/workflows/arduino-compile.yml) runs on pushes and pull requests targeting `main` or `dev`. It discovers every Arduino example (including future examples) and compiles each as a separate job. The primary sketch must match its folder name. Use the `_LVGL` suffix for LVGL examples.
+
+| CI dependency | Pinned version |
+|---|---|
+| Arduino CLI | 1.2.2 |
+| Arduino-ESP32 | 3.0.7 |
+| TFT_eSPI | 2.5.43 |
+| XPT2046_Touchscreen | 1.4.0 |
+| LVGL (LVGL jobs only) | 9.2.2 |
+
+CI uses ESP32 Dev Module (`esp32:esp32:esp32`) and the CYD ILI9341 setup with HSPI display and separate VSPI touch; LVGL uses RGB565. Display and LVGL configuration is created in the runner's temporary sketchbook, not in the checked-out library. For local reproduction, see the dependency and setup steps in [the workflow](.github/workflows/arduino-compile.yml).
+
+Compilation checks do not replace board testing, validate touch calibration, or establish support for other hardware. See individual Actions job logs for errors and memory-use reports.
 
 ## Development workflow
 
