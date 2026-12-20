@@ -6,3 +6,4 @@
 #include "TFTMenu.h"
 #include "TFTToast.h"
 #include "TFTGauge.h"
+#include "TFTGraph.h"
