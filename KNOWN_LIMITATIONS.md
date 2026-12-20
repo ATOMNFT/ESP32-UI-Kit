@@ -9,6 +9,7 @@ All ten Arduino examples passed maintainer hardware regression testing on the ES
 - TFT navigation menu: the four-row CYD demo uses a 25,536-byte RGB565 row buffer (75% smaller than the original full-menu sprite). Buffered scrolling was confirmed smooth and flicker-free on CYD; direct fallback may still flicker.
 - TFT radial gauge: the radius-85 demo uses a 13,920-byte RGB565 band buffer (77% smaller). Buffered animation was confirmed smooth; direct fallback may have minor flicker.
 - Original TTGO T-Display TFT gauge: a tiny amount of buffered flicker and more noticeable direct redraw artifacts were reported. LVGL gauge was reported smoother.
+- Scrolling Graph (dev): TFT uses a contiguous 8-bit sprite allocation without direct fallback; nominal panel storage is 66,144 bytes on CYD or 24,824 on the original T-Display. LVGL uses a partial buffer plus its object/draw memory. Fixed single-series history, regular sample cadence and up-to-one-sample trace latency apply to both. Large numeric labels may clip. Standalone v1.0.4 passed four maintainer hardware tests; integrated retest is pending. See [graph guide](docs/ScrollingGraph.md).
 - CI compilation is not a substitute for hardware testing.
 
 ## Remaining hardware validation

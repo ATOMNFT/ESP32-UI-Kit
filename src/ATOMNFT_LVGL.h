@@ -5,6 +5,7 @@
 #include "LVGLToggle.h"
 #include "LVGLMenu.h"
 #include "LVGLToast.h"
+#include "LVGLGraph.h"
 #if LVGL_VERSION_MAJOR != 9
 #error LVGL v9 required
 #endif

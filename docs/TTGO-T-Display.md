@@ -116,3 +116,7 @@ Test both at 115200 baud:
 ## Completion status
 
 All four components have now been tested on the maintainer's original 240 × 135 TTGO T-Display (eight dedicated examples). The exact board revision and local IDE/core/library versions have not been reported. The v0.3.0 support claim is limited to these eight examples with these limitations recorded; do not infer support for other T-Display variants or unreported checklist items. Preserve existing CYD examples and core widgets.
+
+## Development — Stage 5: scrolling graph (#005)
+
+The two original T-Display standalone v1.0.4 graph sketches passed maintainer hardware testing, alongside their CYD counterparts. The dev branch adds `ScrollingGraph_TDisplay_TFT` and `ScrollingGraph_TDisplay_LVGL` using the shared library model, with the same board setup and synthetic telemetry. Both are pending integrated hardware retest. See the [Scrolling Graph guide](ScrollingGraph.md) for setup, memory requirements and checklist. No buttons or touch needed.

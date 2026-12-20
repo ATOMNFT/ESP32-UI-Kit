@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Add #005 Real-time Scrolling Graph from standalone v1.0.4: shared fixed-capacity sample model, smooth interpolation, clipped segments and eased autoscale contraction.
+- Add TFT_eSPI RGB332 sprite and LVGL v9 custom plot classes with configurable styling, timing and range.
+- Add four CYD/original T-Display examples, integration guide, preview and host model regression tests.
+- Maintainer reported all four standalone v1.0.4 hardware tests passed. Integrated examples require separate hardware regression; Arduino CI discovers 22 sketches.
+
 ## 0.3.0 — 2026-12-19
 
 - Add original TTGO T-Display TFT and LVGL toast examples with physical-button queue/dismiss actions, compact layouts and pending FIFO diagnostics (#7). Maintainer-reported hardware testing passed; see the T-Display validation guide for qualifications.
