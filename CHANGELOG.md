@@ -1,11 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 — 2026-12-20 — Real-Time Scrolling Graph
 
 - Add #005 Real-time Scrolling Graph from standalone v1.0.4: shared fixed-capacity sample model, smooth interpolation, clipped segments and eased autoscale contraction.
 - Add TFT_eSPI RGB332 sprite and LVGL v9 custom plot classes with configurable styling, timing and range.
 - Add four CYD/original T-Display examples, integration guide, preview and host model regression tests.
-- Maintainer reported all four standalone v1.0.4 hardware tests passed. Integrated examples require separate hardware regression; Arduino CI discovers 22 sketches.
+- Maintainer confirmed all four standalone v1.0.4 tests and all four integrated graph hardware tests passed (CYD and original TTGO T-Display, TFT_eSPI and LVGL) on 2026-12-20. Individual checklist observations and exact toolchain versions for the integrated retest were not separately logged.
+- All 22 Arduino example compilations, workflow discovery and TFT gauge/menu host regression passed on implementation commit `029b9cf` ([Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50678158373)). The graph model host regression also passed locally, including its sanitizer-enabled run. No existing widget implementation or example was changed.
 
 ## 0.3.0 — 2026-12-19
 

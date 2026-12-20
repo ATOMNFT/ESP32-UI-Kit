@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-CYD%20%2B%20T--Display%20tested-22C55E" alt="CYD and original T-Display tested">
-  <img src="https://img.shields.io/badge/version-v0.3.0-0891B2" alt="Version v0.3.0">
+  <img src="https://img.shields.io/badge/version-v0.4.0-0891B2" alt="Version v0.4.0">
   <img src="https://img.shields.io/badge/ESP32-Arduino-006F86" alt="ESP32 Arduino">
   <img src="https://img.shields.io/badge/TFT__eSPI-2.5.x-1185A5" alt="TFT eSPI 2.5">
   <img src="https://img.shields.io/badge/LVGL-v9.2.x-1185A5" alt="LVGL 9">
@@ -12,9 +12,7 @@
 <p align="center"><strong>Build interfaces, not boilerplate.</strong><br>Reusable display widgets and example sketches for ESP32 projects using <strong>TFT_eSPI</strong> and <strong>LVGL v9</strong>.</p>
 
 > [!NOTE]
-> **v0.3.0:** Adds eight examples for the original 240 × 135 TTGO T-Display, with maintainer-reported hardware testing across all four components. The existing ten CYD examples passed maintainer regression testing on December 14, 2026, followed by targeted tests of the TFT gauge/menu optimizations. Core widget source and existing CYD sketches are unchanged from v0.2.0. All 18 examples passed CI on the implementation commit. See the T-Display guide for hardware scope and limitations. Gallery images are illustrative UI mockups, not hardware screenshots.
->
-> **Development branch:** #005 Scrolling Graph is extracted from standalone v1.0.4, which passed all four maintainer hardware tests (CYD and original T-Display, TFT and LVGL). The four integrated examples are pending hardware retest. Check the current Arduino CI run before release.
+> **v0.4.0 — Real-Time Scrolling Graph:** Adds a reusable smooth-scrolling telemetry graph for TFT_eSPI and LVGL v9, with four dedicated CYD and original T-Display examples. The maintainer confirmed all four standalone v1.0.4 hardware tests and all four integrated graph hardware tests passed on December 20, 2026. All 22 example compilations passed [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50678158373) on implementation commit `029b9cf`. Existing widgets and examples are unchanged. See the graph guide for test scope and limitations; gallery images are illustrative UI mockups, not hardware screenshots.
 
 ## Component gallery
 
@@ -36,14 +34,14 @@
 | 002 | Navigation Menu | Library class + examples | Library class + examples | CYD + original T-Display tested |
 | 003 | Animated Radial Gauge | Library class + example | Library class + example | CYD + original T-Display tested; TFT flicker documented |
 | 004 | Toast Notification System | Library class + example | Library class + example | CYD + original T-Display tested |
-| 005 | Scrolling Graph | Library class + 2 examples | Library class + 2 examples | Standalone v1.0.4 tested on CYD + original T-Display; integrated retest pending |
+| 005 | Scrolling Graph | Library class + 2 examples | Library class + 2 examples | CYD + original T-Display hardware-tested (4/4 integrated graph examples) |
 | 006 | Touch Slider | Planned | Planned | Roadmap |
 
 The goal is to offer **modular interfaces, nonblocking animation, configurable styling, and event/callback-driven behavior**. Each rendering backend has its own entry point: `ATOMNFT_TFT.h` or `ATOMNFT_LVGL.h`.
 
 ## Hardware support
 
-The initial examples focus on the **ESP32-2432S028R / CYD** (ILI9341, 320 × 240 landscape, XPT2046 touch). Eight dedicated examples for the original 240 × 135 TTGO T-Display (ST7789) across all four components passed maintainer-reported hardware testing. Minor TFT gauge flicker remains; see the [T-Display setup and validation guide](docs/TTGO-T-Display.md) for details and limitations. ESP32-C3 Super Mini, LilyGO T-Embed and other T-Display variants remain unvalidated.
+The initial examples focus on the **ESP32-2432S028R / CYD** (ILI9341, 320 × 240 landscape, XPT2046 touch). Ten dedicated examples for the original 240 × 135 TTGO T-Display (ST7789) across all five components have maintainer-reported hardware testing. The two new CYD graph examples passed as well; the ten existing CYD examples retain their earlier validation. Minor TFT gauge flicker remains; see the [T-Display setup and validation guide](docs/TTGO-T-Display.md) for details and limitations. ESP32-C3 Super Mini, LilyGO T-Embed and other T-Display variants remain unvalidated.
 
 <details>
 <summary><strong>CYD reference pin configuration</strong></summary>
@@ -64,7 +62,7 @@ Configure `TFT_eSPI/User_Setup.h` (or a selected custom setup) for your actual b
 ### 1. Get the library
 
 1. Open the [GitHub releases page](https://github.com/ATOMNFT/ESP32-UI-Kit/releases).
-2. Download the source ZIP for v0.3.0 from Releases once published, or use the `dev` branch ZIP for development testing.
+2. Download the source ZIP for v0.4.0 from Releases once published, or use the `dev` branch ZIP for development testing.
 3. In Arduino IDE, choose **Sketch → Include Library → Add .ZIP Library** and select the downloaded ZIP.
 4. Install only the framework libraries required by the sketch you intend to build.
 
@@ -221,7 +219,7 @@ ESP32-UI-Kit/
 
 ## Automated Arduino compilation
 
-The [Arduino compilation workflow](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/workflows/arduino-compile.yml) runs on pushes and pull requests targeting `main` or `dev`. It discovers every Arduino example (including future examples) and compiles each as a separate job. With #005 included, the dev matrix contains 22 example compilation jobs, plus discovery and the existing host regression job. The primary sketch must match its folder name. Use the `_LVGL` suffix for LVGL examples.
+The [Arduino compilation workflow](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/workflows/arduino-compile.yml) runs on pushes and pull requests targeting `main` or `dev`. It discovers every Arduino example (including future examples) and compiles each as a separate job. With #005 included, the matrix contains 22 example compilation jobs, plus discovery and the TFT gauge/menu host regression job. All 24 jobs passed on the [graph implementation commit](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50678158373). Check the current commit's run before merging. The primary sketch must match its folder name. Use the `_LVGL` suffix for LVGL examples.
 
 | CI dependency | Pinned version |
 |---|---|

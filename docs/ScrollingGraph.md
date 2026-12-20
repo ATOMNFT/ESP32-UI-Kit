@@ -114,7 +114,18 @@ Colors (background, grid, trace, text) are RGB565 for TFT (quantized by the 8-bi
 6. Change the trace color and set `autoScale=false` with a 0–100 range; rebuild and confirm the new color/range. Try `smoothScroll=false` to compare stepped scrolling.
 7. Restore defaults, then test the other three target/backend combinations. Record board/core/framework versions and any visual or memory problems. Re-test existing examples before release.
 
-Standalone v1.0.4 hardware validation: maintainer reported **4/4 passed** (CYD and original T-Display, TFT and LVGL). The extracted library examples require a separate regression test; this document does not claim they have passed hardware or Arduino CI. Check the current dev Actions run.
+## Maintainer-reported validation — 2026-12-20
+
+Both standalone v1.0.4 and the four integrated library examples passed hardware testing:
+
+| Example | Standalone v1.0.4 | Integrated hardware | Arduino CI |
+|---|---|---|---|
+| `ScrollingGraph_TFT` | Passed | Passed | Passed |
+| `ScrollingGraph_LVGL` | Passed | Passed | Passed |
+| `ScrollingGraph_TDisplay_TFT` | Passed | Passed | Passed |
+| `ScrollingGraph_TDisplay_LVGL` | Passed | Passed | Passed |
+
+All 22 example compilations passed [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50678158373) on implementation commit `029b9cf`, including all four graph examples. The graph model host regression passed locally. The maintainer confirmed the four integrated hardware tests passed as a group; individual checklist observations, run durations and exact hardware/toolchain revisions were not separately logged. This is not a blanket validation of other boards, LVGL configurations, or all numeric ranges.
 
 ## Host regression
 

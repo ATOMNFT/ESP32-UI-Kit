@@ -1,6 +1,6 @@
 # Original TTGO T-Display validation (#7)
 
-**Status:** all eight v0.3.0 examples have maintainer-reported hardware testing on the original T-Display; all 18 examples passed the implementation's Arduino CI. TFT gauge minor flicker and direct redraw artifacts remain known limitations. Some individual checklist observations and exact hardware/toolchain revisions were not separately logged. These sketches target the original ESP32 T-Display with 135 × 240 ST7789, not T-Display S3 or other variants.
+**Status (v0.4.0):** all ten dedicated examples have maintainer-reported hardware testing on the original T-Display (eight from v0.3.0 plus two scrolling graph examples). All 22 example compilations passed [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50678158373) on the graph implementation commit. TFT gauge minor flicker and direct redraw artifacts remain known limitations. Some individual checklist observations and exact hardware/toolchain revisions were not separately logged. These sketches target the original ESP32 T-Display with 135 × 240 ST7789, not T-Display S3 or other variants.
 
 ## Setup
 
@@ -113,10 +113,12 @@ Test both at 115200 baud:
 - Individual queue overflow, timing and extended-run observations were not separately logged.
 - [Arduino compilation](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50552333928) passed for the implementation commit.
 
-## Completion status
+## v0.3.0 completion status (historical)
 
-All four components have now been tested on the maintainer's original 240 × 135 TTGO T-Display (eight dedicated examples). The exact board revision and local IDE/core/library versions have not been reported. The v0.3.0 support claim is limited to these eight examples with these limitations recorded; do not infer support for other T-Display variants or unreported checklist items. Preserve existing CYD examples and core widgets.
+All four v0.3.0 components have been tested on the maintainer's original 240 × 135 TTGO T-Display (eight dedicated examples). The exact board revision and local IDE/core/library versions have not been reported. The v0.3.0 support claim is limited to these eight examples with these limitations recorded; do not infer support for other T-Display variants or unreported checklist items. Preserve existing CYD examples and core widgets.
 
-## Development — Stage 5: scrolling graph (#005)
+## Stage 5 — scrolling graph (#005), TFT and LVGL tested
 
-The two original T-Display standalone v1.0.4 graph sketches passed maintainer hardware testing, alongside their CYD counterparts. The dev branch adds `ScrollingGraph_TDisplay_TFT` and `ScrollingGraph_TDisplay_LVGL` using the shared library model, with the same board setup and synthetic telemetry. Both are pending integrated hardware retest. See the [Scrolling Graph guide](ScrollingGraph.md) for setup, memory requirements and checklist. No buttons or touch needed.
+The two original T-Display standalone v1.0.4 graph sketches passed maintainer hardware testing, alongside their CYD counterparts. v0.4.0 adds `ScrollingGraph_TDisplay_TFT` and `ScrollingGraph_TDisplay_LVGL` using the shared library model, with the same board setup and synthetic telemetry. On 2026-12-20 the maintainer confirmed both integrated examples passed alongside both CYD examples. All four graph Arduino compilations passed. Individual checklist observations and exact integrated test toolchain revisions were not separately reported. See the [Scrolling Graph guide](ScrollingGraph.md) for setup, memory requirements and checklist. No buttons or touch needed.
+
+**v0.4.0 completion:** five components and ten dedicated examples now have maintainer-reported hardware testing on the original TTGO T-Display. The previous eight examples retain their original validation; no retest of those eight is implied by this graph test round.

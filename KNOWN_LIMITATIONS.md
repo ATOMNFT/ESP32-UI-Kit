@@ -1,6 +1,10 @@
 # Known limitations and development backlog
 
-## v0.3.0 validation
+## v0.4.0 validation
+
+The maintainer confirmed all four standalone v1.0.4 graph tests and all four integrated scrolling graph hardware tests passed on 2026-12-20 (CYD and original TTGO T-Display, TFT_eSPI and LVGL). All 22 Arduino example compilations passed on the graph implementation commit `029b9cf`; the existing examples retain their prior hardware validation. See the [graph guide](docs/ScrollingGraph.md) for scope, memory constraints and checklist. Exact toolchain revisions and individual observations for the integrated tests were not separately reported.
+
+## v0.3.0 validation (historical)
 
 All ten Arduino examples passed maintainer hardware regression testing on the ESP32-2432S028R CYD on 2026-12-14. The later TFT gauge and menu optimizations passed targeted CYD retesting. Automated Arduino compilation and host regression tests are tracked in GitHub Actions. The v0.2.0 release was verified on CYD; the core source and CYD sketches are unchanged in v0.3.0. All eight original TTGO T-Display examples have maintainer-reported hardware testing, and all 18 examples passed CI on the implementation commit. See the [validation guide](docs/TTGO-T-Display.md) for scope and outstanding details.
 
@@ -9,7 +13,7 @@ All ten Arduino examples passed maintainer hardware regression testing on the ES
 - TFT navigation menu: the four-row CYD demo uses a 25,536-byte RGB565 row buffer (75% smaller than the original full-menu sprite). Buffered scrolling was confirmed smooth and flicker-free on CYD; direct fallback may still flicker.
 - TFT radial gauge: the radius-85 demo uses a 13,920-byte RGB565 band buffer (77% smaller). Buffered animation was confirmed smooth; direct fallback may have minor flicker.
 - Original TTGO T-Display TFT gauge: a tiny amount of buffered flicker and more noticeable direct redraw artifacts were reported. LVGL gauge was reported smoother.
-- Scrolling Graph (dev): TFT uses a contiguous 8-bit sprite allocation without direct fallback; nominal panel storage is 66,144 bytes on CYD or 24,824 on the original T-Display. LVGL uses a partial buffer plus its object/draw memory. Fixed single-series history, regular sample cadence and up-to-one-sample trace latency apply to both. Large numeric labels may clip. Standalone v1.0.4 passed four maintainer hardware tests; integrated retest is pending. See [graph guide](docs/ScrollingGraph.md).
+- Scrolling Graph: TFT uses a contiguous 8-bit sprite allocation without direct fallback; nominal panel storage is 66,144 bytes on CYD or 24,824 on the original T-Display. LVGL uses a partial buffer plus its object/draw memory. Fixed single-series history, regular sample cadence and up-to-one-sample trace latency apply to both. Large numeric labels may clip. Standalone v1.0.4 and all four integrated graph examples passed maintainer-reported hardware testing. See [graph guide](docs/ScrollingGraph.md).
 - CI compilation is not a substitute for hardware testing.
 
 ## Remaining hardware validation
