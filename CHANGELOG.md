@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — Unreleased — Slider Controls
+
+- Add #006 Slider Controls: shared stepped integer model and nonblocking two-button debounce/repeat controller.
+- Add TFT_eSPI track sprite with direct fallback and native LVGL slider with configurable colors, unit, range, step and callbacks.
+- Add four CYD/original T-Display examples, test guide, gallery mockup and host regression tests.
+- Maintainer confirmed all four standalone sketches passed hardware testing on 2026-12-28 (CYD TFT v1.0.1; CYD LVGL and both TTGO v1.0.0). Integrated hardware testing and Arduino CI are pending.
+- Existing widget implementations and examples unchanged; CI auto-discovers 26 sketches.
+
 ## 0.4.0 — 2026-12-20 — Real-Time Scrolling Graph
 
 - Add #005 Real-time Scrolling Graph from standalone v1.0.4: shared fixed-capacity sample model, smooth interpolation, clipped segments and eased autoscale contraction.

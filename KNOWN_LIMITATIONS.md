@@ -1,6 +1,10 @@
 # Known limitations and development backlog
 
-## v0.4.0 validation
+## v0.5.0 development validation
+
+All four standalone slider tests passed maintainer hardware testing on 2026-12-28. Integrated examples require new Arduino compilation and hardware tests. The shared model/button regression tests passed locally. CI and runtime rendering are distinct checks. See [Slider Controls](docs/Slider.md).
+
+## v0.4.0 validation (historical)
 
 The maintainer confirmed all four standalone v1.0.4 graph tests and all four integrated scrolling graph hardware tests passed on 2026-12-20 (CYD and original TTGO T-Display, TFT_eSPI and LVGL). All 22 Arduino example compilations passed on the graph implementation commit `029b9cf`; the existing examples retain their prior hardware validation. See the [graph guide](docs/ScrollingGraph.md) for scope, memory constraints and checklist. Exact toolchain revisions and individual observations for the integrated tests were not separately reported.
 
@@ -14,6 +18,7 @@ All ten Arduino examples passed maintainer hardware regression testing on the ES
 - TFT radial gauge: the radius-85 demo uses a 13,920-byte RGB565 band buffer (77% smaller). Buffered animation was confirmed smooth; direct fallback may have minor flicker.
 - Original TTGO T-Display TFT gauge: a tiny amount of buffered flicker and more noticeable direct redraw artifacts were reported. LVGL gauge was reported smoother.
 - Scrolling Graph: TFT uses a contiguous 8-bit sprite allocation without direct fallback; nominal panel storage is 66,144 bytes on CYD or 24,824 on the original T-Display. LVGL uses a partial buffer plus its object/draw memory. Fixed single-series history, regular sample cadence and up-to-one-sample trace latency apply to both. Large numeric labels may clip. Standalone v1.0.4 and all four integrated graph examples passed maintainer-reported hardware testing. See [graph guide](docs/ScrollingGraph.md).
+- Slider Controls: TFT track sprite allocation uses 12,320 bytes (CYD) or 9,856 bytes (T-Display), with direct fallback that may flicker. Label redraw is separate. LVGL partial display buffer uses 12,800 or 9,600 bytes plus LVGL object memory. CYD raw touch coordinates may require calibration. Long labels/units may clip. Button-only sketches assume original T-Display GPIO0/35. Integrated validation pending.
 - CI compilation is not a substitute for hardware testing.
 
 ## Remaining hardware validation
