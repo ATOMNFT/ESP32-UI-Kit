@@ -1,5 +1,8 @@
 # TFT radial gauge memory optimization (#3)
 
+**Flex_ESP32_UI_Kit — Created by ATOMNFT**
+
+
 The original radius-85 gauge allocated a 174 × 174 RGB565 sprite (60,552 pixel bytes). The new renderer reuses a 174 × 40 RGB565 band (13,920 pixel bytes, 77.0% less); all original RGB565 colors are retained. Actual heap usage also includes TFT_eSPI allocation overhead and 544 bytes of precomputed ring coordinates stored in the gauge object. If the band allocation fails, the gauge renders directly, without a gauge sprite.
 
 ## API

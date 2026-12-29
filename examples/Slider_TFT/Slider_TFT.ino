@@ -1,3 +1,4 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* ATOMNFT UI Kit #006 - Slider TFT library example (standalone v1.0.1 source)
  * CYD ESP32-2432S028R, landscape; TFT_eSPI 2.5.43,
  * XPT2046_Touchscreen 1.4, Arduino ESP32 core 2.0.17 (targets, not verified).
@@ -6,7 +7,7 @@
 #include <Arduino.h>
 #include <SPI.h>
 #include <TFT_eSPI.h>
-#include <ATOMNFT_TFT.h>
+#include <Flex_ESP32_UI_Kit_TFT.h>
 #include <XPT2046_Touchscreen.h>
 
 // ---- Board configuration ----

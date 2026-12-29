@@ -1,3 +1,4 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* Original ESP32 TTGO T-Display, ST7789 240x135 landscape.
  * TFT_eSPI Setup25 or equivalent, LVGL v9 RGB565.
  * GPIO0 queues; GPIO35 dismisses. Serial 115200: q/x.
@@ -5,7 +6,7 @@
 #include <Arduino.h>
 #include <TFT_eSPI.h>
 #include <lvgl.h>
-#include <ATOMNFT_LVGL.h>
+#include <Flex_ESP32_UI_Kit_LVGL.h>
 
 using ATOMNFT::ToastKind;
 const char* const names[] = {"INFO", "SUCCESS", "WARNING", "ERROR"};

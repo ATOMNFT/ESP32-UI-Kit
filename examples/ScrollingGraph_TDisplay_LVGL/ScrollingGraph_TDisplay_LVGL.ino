@@ -1,3 +1,4 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* ATOMNFT #005 - Scrolling Graph LVGL library example (v1.0.4 source)
  * ESP32 Arduino 2.0.10 / 3.x targets; TFT_eSPI 2.5.x; LVGL 9.0.0 / 9.x.
  * Enable LV_USE_LABEL and RGB565 in lv_conf.h.
@@ -10,7 +11,7 @@
 #include <TFT_eSPI.h>
 #include <lvgl.h>
 #include <math.h>
-#include <ATOMNFT_LVGL.h>
+#include <Flex_ESP32_UI_Kit_LVGL.h>
 #if LVGL_VERSION_MAJOR != 9
 #error LVGL v9 required
 #endif

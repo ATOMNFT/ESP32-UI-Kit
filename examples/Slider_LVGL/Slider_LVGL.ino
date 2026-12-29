@@ -1,3 +1,4 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* ATOMNFT ESP32 UI Kit #006 - Slider LVGL library example (standalone v1.0.0 source)
  * CYD ESP32-2432S028R, 320x240 landscape
  * Targets: LVGL 9.0.0, TFT_eSPI 2.5.43, XPT2046_Touchscreen 1.4,
@@ -9,7 +10,7 @@
 #include <TFT_eSPI.h>
 #include <XPT2046_Touchscreen.h>
 #include <lvgl.h>
-#include <ATOMNFT_LVGL.h>
+#include <Flex_ESP32_UI_Kit_LVGL.h>
 #if LVGL_VERSION_MAJOR != 9
 #error This example requires LVGL 9.x
 #endif

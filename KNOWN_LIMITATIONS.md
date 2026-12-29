@@ -2,7 +2,7 @@
 
 ## v0.5.0 development validation
 
-All four standalone slider tests passed maintainer hardware testing on 2026-12-28. Integrated examples require new Arduino compilation and hardware tests. The shared model/button regression tests passed locally. CI and runtime rendering are distinct checks. See [Slider Controls](docs/Slider.md).
+All four standalone slider tests passed maintainer hardware testing on 2026-12-28. All four integrated slider examples passed maintainer hardware testing; the TFT versions were reported much smoother. All 26 Arduino example builds, discovery and host regression passed [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/52385900714) on `5eae754`. Exact toolchain revisions and quantitative frame timing were not independently measured. The Flex rebranding has a separate CI run. CI and runtime rendering are distinct checks. See [Slider Controls](docs/Slider.md).
 
 ## v0.4.0 validation (historical)
 
@@ -18,7 +18,7 @@ All ten Arduino examples passed maintainer hardware regression testing on the ES
 - TFT radial gauge: the radius-85 demo uses a 13,920-byte RGB565 band buffer (77% smaller). Buffered animation was confirmed smooth; direct fallback may have minor flicker.
 - Original TTGO T-Display TFT gauge: a tiny amount of buffered flicker and more noticeable direct redraw artifacts were reported. LVGL gauge was reported smoother.
 - Scrolling Graph: TFT uses a contiguous 8-bit sprite allocation without direct fallback; nominal panel storage is 66,144 bytes on CYD or 24,824 on the original T-Display. LVGL uses a partial buffer plus its object/draw memory. Fixed single-series history, regular sample cadence and up-to-one-sample trace latency apply to both. Large numeric labels may clip. Standalone v1.0.4 and all four integrated graph examples passed maintainer-reported hardware testing. See [graph guide](docs/ScrollingGraph.md).
-- Slider Controls: TFT track sprite allocation uses 12,320 bytes (CYD) or 9,856 bytes (T-Display), with direct fallback that may flicker. Label redraw is separate. LVGL partial display buffer uses 12,800 or 9,600 bytes plus LVGL object memory. CYD raw touch coordinates may require calibration. Long labels/units may clip. Button-only sketches assume original T-Display GPIO0/35. Integrated validation pending.
+- Slider Controls: TFT track sprite allocation uses 12,320 bytes (CYD) or 9,856 bytes (T-Display), with direct fallback that may flicker. Label redraw is separate. LVGL partial display buffer uses 12,800 or 9,600 bytes plus LVGL object memory. CYD raw touch coordinates may require calibration. Long labels/units may clip. Button-only sketches assume original T-Display GPIO0/35. Integrated hardware validation passed; direct fallback flicker remains a possible limitation.
 - CI compilation is not a substitute for hardware testing.
 
 ## Remaining hardware validation

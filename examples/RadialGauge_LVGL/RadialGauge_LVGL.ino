@@ -1,10 +1,11 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* ATOMNFT #003 LVGL v9 gauge, CYD TFT_eSPI ILI9341 320x240 landscape.
  * For other boards, replace only the display flush driver and resolution.
  */
 #include <Arduino.h>
 #include <TFT_eSPI.h>
 #include <lvgl.h>
-#include <ATOMNFT_LVGL.h>
+#include <Flex_ESP32_UI_Kit_LVGL.h>
 TFT_eSPI tft;
 ATOMNFT::LVGL::RadialGauge gauge;
 static uint16_t buffer[320*20];

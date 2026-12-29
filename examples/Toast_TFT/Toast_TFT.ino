@@ -1,5 +1,6 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 // #004 CYD TFT toast demo. Configure ILI9341 in TFT_eSPI User_Setup.
-#include <ATOMNFT_TFT.h>
+#include <Flex_ESP32_UI_Kit_TFT.h>
 #include <XPT2046_Touchscreen.h>
 #include <SPI.h>
 using ATOMNFT::ToastKind;

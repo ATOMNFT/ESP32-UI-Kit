@@ -1,6 +1,9 @@
 # #006 — Slider Controls
 
-Development target: v0.5.0. Four standalone sketches passed maintainer hardware testing on December 28, 2026: CYD TFT v1.0.1, CYD LVGL v1.0.0, original T-Display TFT v1.0.0 and original T-Display LVGL v1.0.0. The CYD TFT Serial output showed 5-point steps and both endpoints; the CYD LVGL checklist was reported 10/10. Both TTGO sketches were reported working great. Exact local toolchain revisions and individual TTGO observations were not separately logged. **Integrated library examples are new and require separate compilation and hardware validation.**
+**Flex_ESP32_UI_Kit — Created by ATOMNFT**
+
+
+Development target: v0.5.0. Four standalone sketches passed maintainer hardware testing on December 28, 2026: CYD TFT v1.0.1, CYD LVGL v1.0.0, original T-Display TFT v1.0.0 and original T-Display LVGL v1.0.0. The CYD TFT Serial output showed 5-point steps and both endpoints; the CYD LVGL checklist was reported 10/10. Both TTGO sketches were reported working great. Exact local toolchain revisions and individual TTGO observations were not separately logged. **All four integrated library examples also passed maintainer hardware testing on December 28, 2026; the TFT versions were reported much smoother.** All 26 Arduino compilations and both supporting jobs passed [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/52385900714) at implementation commit `5eae754`. The Flex branding update has a separate CI run.
 
 ## Examples
 
@@ -27,7 +30,7 @@ The header-only backends share `ATOMNFT::SliderValue` and `ATOMNFT::SliderButton
 
 ### TFT_eSPI
 ```cpp
-#include <ATOMNFT_TFT.h>
+#include <Flex_ESP32_UI_Kit_TFT.h>
 TFT_eSPI tft;
 ATOMNFT::TFT::Slider slider(tft);
 // After TFT initialization:
@@ -40,7 +43,7 @@ The pointer adapter captures a press that starts anywhere inside the reserved wi
 
 ### LVGL
 ```cpp
-#include <ATOMNFT_LVGL.h>
+#include <Flex_ESP32_UI_Kit_LVGL.h>
 ATOMNFT::LVGL::Slider slider;
 // After LVGL initialization with display + pointer input:
 bool ready = slider.begin(lv_screen_active(), 15, 64, 290, 137,
@@ -72,4 +75,4 @@ Test all four examples after installing the development library:
 
 ## Automated tests
 
-`g++ -std=c++11 -Wall -Wextra -Werror -I src tests/slider/test_slider.cpp -o /tmp/slider-test && /tmp/slider-test` covers the shared model and button state machine, not device rendering. The Arduino workflow discovers the four new examples automatically, raising the compilation matrix from 22 to 26. CI and integrated hardware results must be recorded separately before release.
+`g++ -std=c++11 -Wall -Wextra -Werror -I src tests/slider/test_slider.cpp -o /tmp/slider-test && /tmp/slider-test` covers the shared model and button state machine, not device rendering. The Arduino workflow discovers the four new examples automatically, raising the compilation matrix from 22 to 26. CI and integrated hardware results are recorded above. Timing and flicker improvements are qualitative, not benchmarked.

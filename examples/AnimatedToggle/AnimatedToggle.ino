@@ -1,9 +1,10 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* ATOMNFT #001 - CYD animated touch toggles; TFT_eSPI 2.5.x, XPT2046_Touchscreen 1.4. */
 #include <Arduino.h>
 #include <SPI.h>
 #include <TFT_eSPI.h>
 #include <XPT2046_Touchscreen.h>
-#include <ATOMNFT_TFT.h>
+#include <Flex_ESP32_UI_Kit_TFT.h>
 TFT_eSPI tft;
 SPIClass touchBus(VSPI);
 XPT2046_Touchscreen touch(33);

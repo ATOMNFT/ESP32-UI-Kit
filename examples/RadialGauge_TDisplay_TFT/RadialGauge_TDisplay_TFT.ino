@@ -1,10 +1,11 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* Original TTGO T-Display (ESP32, ST7789, 240x135 landscape).
  * Select TFT_eSPI Setup25_TTGO_T_Display.h or equivalent.
  * No touch or physical buttons required. Serial 115200: d=direct, b=buffered.
  */
 #include <Arduino.h>
 #include <TFT_eSPI.h>
-#include <ATOMNFT_TFT.h>
+#include <Flex_ESP32_UI_Kit_TFT.h>
 
 TFT_eSPI tft;
 ATOMNFT::TFT::RadialGauge gauge(tft);

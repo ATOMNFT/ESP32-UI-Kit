@@ -1,3 +1,4 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* Original TTGO T-Display (ESP32, ST7789, 240x135 landscape).
  * TFT_eSPI Setup25_TTGO_T_Display.h or equivalent; LVGL v9, RGB565.
  * No touch or physical buttons required.
@@ -5,7 +6,7 @@
 #include <Arduino.h>
 #include <TFT_eSPI.h>
 #include <lvgl.h>
-#include <ATOMNFT_LVGL.h>
+#include <Flex_ESP32_UI_Kit_LVGL.h>
 
 TFT_eSPI tft;
 ATOMNFT::LVGL::RadialGauge gauge;

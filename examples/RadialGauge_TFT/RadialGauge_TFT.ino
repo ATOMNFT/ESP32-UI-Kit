@@ -1,9 +1,10 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* ATOMNFT #003 TFT radial gauge, CYD ILI9341 landscape 320x240; TFT_eSPI 2.5.x.
  * Serial 115200: 'd' forces direct drawing; 'b' retries automatic buffering.
  */
 #include <Arduino.h>
 #include <TFT_eSPI.h>
-#include <ATOMNFT_TFT.h>
+#include <Flex_ESP32_UI_Kit_TFT.h>
 TFT_eSPI tft;
 ATOMNFT::TFT::RadialGauge gauge(tft);
 void startGauge(bool tryBuffer){

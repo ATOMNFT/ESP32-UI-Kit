@@ -1,3 +1,4 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /*
  * ATOMNFT ESP32 UI Kit #006 - TTGO T-Display Slider LVGL library example (standalone v1.0.0 source)
  * Original ESP32 TTGO T-Display, ST7789 240x135, landscape.
@@ -7,7 +8,7 @@
 #include <Arduino.h>
 #include <TFT_eSPI.h>
 #include <lvgl.h>
-#include <ATOMNFT_LVGL.h>
+#include <Flex_ESP32_UI_Kit_LVGL.h>
 #if LVGL_VERSION_MAJOR != 9
 #error This example requires LVGL 9.x
 #endif
