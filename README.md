@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-CYD%20%2B%20T--Display%20tested-22C55E" alt="CYD and original T-Display tested">
-  <img src="https://img.shields.io/badge/version-v0.5.0--dev-0891B2" alt="Development target v0.5.0">
+  <img src="https://img.shields.io/badge/version-v0.5.0-0891B2" alt="Version v0.5.0">
   <img src="https://img.shields.io/badge/ESP32-Arduino-006F86" alt="ESP32 Arduino">
   <img src="https://img.shields.io/badge/TFT__eSPI-2.5.x-1185A5" alt="TFT eSPI 2.5">
   <img src="https://img.shields.io/badge/LVGL-v9.2.x-1185A5" alt="LVGL 9">
@@ -12,7 +12,7 @@
 <p align="center"><strong>Flex_ESP32_UI_Kit — Created by ATOMNFT</strong><br><strong>Build interfaces, not boilerplate.</strong><br>Reusable display widgets and example sketches for ESP32 projects using <strong>TFT_eSPI</strong> and <strong>LVGL v9</strong>.</p>
 
 > [!NOTE]
-> **Development target v0.5.0 — Slider Controls & Flex branding:** Adds reusable TFT_eSPI and LVGL sliders with CYD touch and original T-Display buttons. All four standalone and all four integrated slider examples passed maintainer hardware testing on December 28, 2026; the maintainer reports much smoother TFT versions. All 26 Arduino example compilations and both supporting jobs passed [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/52385900714) on slider implementation commit `5eae754`. The Flex branding update will have its own CI run. Stable v0.4.0 remains available until v0.5.0 is released. Gallery images are illustrative mockups, not hardware screenshots.
+> **v0.5.0 — Slider Controls & Flex branding:** Adds reusable TFT_eSPI and LVGL sliders with CYD touch and original T-Display buttons. All four standalone and all four integrated slider examples passed maintainer hardware testing on December 28, 2026; the maintainer reports much smoother TFT versions. All 26 Arduino example compilations and both supporting jobs passed [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/52385900714) on slider implementation commit `5eae754`. All 28 jobs also passed after the rebranding merge on `main` ([post-merge CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/52431020797)). See [Releases](https://github.com/ATOMNFT/ESP32-UI-Kit/releases) for published versions. Gallery images are illustrative mockups, not hardware screenshots.
 
 ## Component gallery
 
@@ -62,7 +62,7 @@ Configure `TFT_eSPI/User_Setup.h` (or a selected custom setup) for your actual b
 ### 1. Get the library
 
 1. Open the [GitHub releases page](https://github.com/ATOMNFT/ESP32-UI-Kit/releases).
-2. Download the stable v0.4.0 source ZIP from Releases, or use the `dev` branch ZIP for development testing of v0.5.0.
+2. Download the **Source code (zip)** from the [latest published release](https://github.com/ATOMNFT/ESP32-UI-Kit/releases/latest). For the newest merged code before a release, use the [main branch ZIP](https://github.com/ATOMNFT/ESP32-UI-Kit/archive/refs/heads/main.zip); use the [dev branch ZIP](https://github.com/ATOMNFT/ESP32-UI-Kit/archive/refs/heads/dev.zip) for development testing.
 3. In Arduino IDE, choose **Sketch → Include Library → Add .ZIP Library** and select the downloaded ZIP.
 4. Install only the framework libraries required by the sketch you intend to build.
 
@@ -237,7 +237,7 @@ ESP32-UI-Kit/
 
 ## Automated Arduino compilation
 
-The [Arduino compilation workflow](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/workflows/arduino-compile.yml) runs on pushes and pull requests targeting `main` or `dev`. It discovers every Arduino example (including future examples) and compiles each as a separate job. With #006 included, the matrix contains 26 example compilation jobs, plus discovery and the host regression job (gauge/menu and slider). All 28 jobs passed on the [slider implementation commit](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/52385900714). Previously all 24 jobs passed on the [graph implementation commit](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50678158373). Check the current commit's run before merging. The primary sketch must match its folder name. Use the `_LVGL` suffix for LVGL examples.
+The [Arduino compilation workflow](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/workflows/arduino-compile.yml) runs on pushes and pull requests targeting `main` or `dev`. It discovers every Arduino example (including future examples) and compiles each as a separate job. With #006 included, the matrix contains 26 example compilation jobs, plus discovery and the host regression job (gauge/menu and slider). All 28 jobs passed on the [slider implementation commit](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/52385900714). All 28 jobs also passed after the Flex rebranding merge ([main CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/52431020797)). Previously all 24 jobs passed on the [graph implementation commit](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50678158373). Check the current commit's run before merging. The primary sketch must match its folder name. Use the `_LVGL` suffix for LVGL examples.
 
 | CI dependency | Pinned version |
 |---|---|

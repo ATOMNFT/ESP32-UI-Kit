@@ -1,8 +1,8 @@
 # Known limitations and development backlog
 
-## v0.5.0 development validation
+## v0.5.0 validation
 
-All four standalone slider tests passed maintainer hardware testing on 2026-12-28. All four integrated slider examples passed maintainer hardware testing; the TFT versions were reported much smoother. All 26 Arduino example builds, discovery and host regression passed [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/52385900714) on `5eae754`. Exact toolchain revisions and quantitative frame timing were not independently measured. The Flex rebranding has a separate CI run. CI and runtime rendering are distinct checks. See [Slider Controls](docs/Slider.md).
+All four standalone slider tests passed maintainer hardware testing on 2026-12-28. All four integrated slider examples passed maintainer hardware testing; the TFT versions were reported much smoother. All 26 Arduino example builds, discovery and host regression passed [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/52385900714) on `5eae754`. Exact toolchain revisions and quantitative frame timing were not independently measured. All 28 jobs also passed after the Flex rebranding merge ([post-merge CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/52431020797), commit `3704134`). CI and runtime rendering are distinct checks. See [Slider Controls](docs/Slider.md).
 
 ## v0.4.0 validation (historical)
 
