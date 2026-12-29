@@ -1,3 +1,4 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* Library example - extracted from tested v1.0.4
  * #005 Real-time scrolling graph | CYD / TTGO T-Display
  * Arduino ESP32 core 2.0.10 tested standalone; 3.x CI target
@@ -9,7 +10,7 @@
 #include <Arduino.h>
 #include <TFT_eSPI.h>
 #include <math.h>
-#include <ATOMNFT_TFT.h>
+#include <Flex_ESP32_UI_Kit_TFT.h>
 #define USE_TTGO 0
 TFT_eSPI tft;
 

@@ -1,10 +1,11 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* Original ESP32 TTGO T-Display, ST7789 240x135 landscape.
  * TFT_eSPI Setup25 or equivalent; GPIO0 and GPIO35 active-low onboard buttons.
  * Demo state only; no Wi-Fi or alert service is started.
  */
 #include <Arduino.h>
 #include <TFT_eSPI.h>
-#include <ATOMNFT_TFT.h>
+#include <Flex_ESP32_UI_Kit_TFT.h>
 
 TFT_eSPI tft;
 ATOMNFT::TFT::AnimatedToggle wifi(tft, 12, 39, 216, 30, "WiFi (GPIO0)", false);

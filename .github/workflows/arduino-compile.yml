@@ -26,6 +26,10 @@ jobs:
           /tmp/tft-gauge-test
           g++ -std=c++11 -Wall -Wextra -Werror -I tests/tft_gauge/stubs -I src tests/tft_menu/test_menu.cpp -o /tmp/tft-menu-test
           /tmp/tft-menu-test
+      - name: Build and run slider model/button regression
+        run: |
+          g++ -std=c++11 -Wall -Wextra -Werror -I src tests/slider/test_slider.cpp -o /tmp/slider-test
+          /tmp/slider-test
 
   discover:
     name: Discover Arduino examples
@@ -142,6 +146,7 @@ jobs:
           #define LV_USE_BUTTON 1
           #define LV_USE_LABEL 1
           #define LV_USE_SWITCH 1
+          #define LV_USE_SLIDER 1
           #define LV_FONT_MONTSERRAT_14 1
           #define LV_FONT_DEFAULT &lv_font_montserrat_14
           #endif

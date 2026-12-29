@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <rect width="320" height="240" rx="10" fill="#0B111B"/>
+  <g font-family="sans-serif" fill="#fff">
+    <text x="16" y="26" font-size="14">#006 Slider Controls</text>
+    <rect x="15" y="62" width="290" height="137" rx="8" fill="#1B222A"/>
+    <text x="160" y="106" text-anchor="middle" font-size="30" font-weight="bold">50%</text>
+    <rect x="40" y="136" width="240" height="10" rx="5" fill="#414B55"/>
+    <rect x="40" y="136" width="120" height="10" rx="5" fill="#00DBEA"/>
+    <circle cx="160" cy="141" r="10" fill="#fff"/>
+    <text x="40" y="179" font-size="12" fill="#A0AAB5">0%</text>
+    <text x="280" y="179" font-size="12" text-anchor="end" fill="#A0AAB5">100%</text>
+    <text x="160" y="224" text-anchor="middle" font-size="12" fill="#A0AAB5">Touch drag or GPIO button adjustment</text>
+  </g>
+</svg>

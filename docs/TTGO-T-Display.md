@@ -1,5 +1,8 @@
 # Original TTGO T-Display validation (#7)
 
+**Flex_ESP32_UI_Kit — Created by ATOMNFT**
+
+
 **Status (v0.4.0):** all ten dedicated examples have maintainer-reported hardware testing on the original T-Display (eight from v0.3.0 plus two scrolling graph examples). All 22 example compilations passed [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50678158373) on the graph implementation commit. TFT gauge minor flicker and direct redraw artifacts remain known limitations. Some individual checklist observations and exact hardware/toolchain revisions were not separately logged. These sketches target the original ESP32 T-Display with 135 × 240 ST7789, not T-Display S3 or other variants.
 
 ## Setup
@@ -122,3 +125,7 @@ All four v0.3.0 components have been tested on the maintainer's original 240 × 
 The two original T-Display standalone v1.0.4 graph sketches passed maintainer hardware testing, alongside their CYD counterparts. v0.4.0 adds `ScrollingGraph_TDisplay_TFT` and `ScrollingGraph_TDisplay_LVGL` using the shared library model, with the same board setup and synthetic telemetry. On 2026-12-20 the maintainer confirmed both integrated examples passed alongside both CYD examples. All four graph Arduino compilations passed. Individual checklist observations and exact integrated test toolchain revisions were not separately reported. See the [Scrolling Graph guide](ScrollingGraph.md) for setup, memory requirements and checklist. No buttons or touch needed.
 
 **v0.4.0 completion:** five components and ten dedicated examples now have maintainer-reported hardware testing on the original TTGO T-Display. The previous eight examples retain their original validation; no retest of those eight is implied by this graph test round.
+
+## Stage 6 — Slider Controls (#006), TFT and LVGL tested
+
+The two original T-Display standalone v1.0.0 slider tests passed maintainer hardware testing on 2026-12-28. Integrated examples `Slider_TDisplay_TFT` and `Slider_TDisplay_LVGL` reuse the stepped model and physical buttons. GPIO0 decreases, GPIO35 increases by 5; 25 ms debounce, 400 ms hold then 100 ms repeat. At the endpoints no further callback occurs. Both held suppress subsequent changes until released. TFT track buffer: 9,856 bytes; LVGL display buffer: 9,600 bytes. Both integrated T-Display examples passed maintainer hardware testing on 2026-12-28; the maintainer reports smoother TFT versions. All 26 Arduino builds and both supporting jobs passed [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/52385900714) on slider implementation commit `5eae754`. Individual timing measurements were not reported. See [Slider Controls](Slider.md) for exact checklist.

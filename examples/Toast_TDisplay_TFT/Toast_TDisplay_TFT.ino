@@ -1,10 +1,11 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* Original ESP32 TTGO T-Display, ST7789 240x135 landscape.
  * TFT_eSPI Setup25 or equivalent. GPIO0 queues; GPIO35 dismisses.
  * Serial 115200: q=queue next, x=dismiss. No touch input.
  */
 #include <Arduino.h>
 #include <TFT_eSPI.h>
-#include <ATOMNFT_TFT.h>
+#include <Flex_ESP32_UI_Kit_TFT.h>
 
 using ATOMNFT::ToastKind;
 const char* const names[] = {"INFO", "SUCCESS", "WARNING", "ERROR"};

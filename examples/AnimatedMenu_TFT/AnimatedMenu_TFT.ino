@@ -1,3 +1,4 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* ATOMNFT #002 TFT animated menu demonstration. CYD ESP32-2432S028R 320x240 landscape.
  * TFT_eSPI 2.5.x, XPT2046_Touchscreen 1.4. Touch uses separate VSPI bus.
  * Touch footer or serial: u=up, n=down, s=select, d=direct, b=buffered.
@@ -7,7 +8,7 @@
 #include <SPI.h>
 #include <TFT_eSPI.h>
 #include <XPT2046_Touchscreen.h>
-#include <ATOMNFT_TFT.h>
+#include <Flex_ESP32_UI_Kit_TFT.h>
 TFT_eSPI tft;
 SPIClass touchBus(VSPI);
 XPT2046_Touchscreen touch(33);

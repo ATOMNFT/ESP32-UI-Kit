@@ -1,5 +1,8 @@
 # TFT Navigation Menu animation (#2)
 
+**Flex_ESP32_UI_Kit — Created by ATOMNFT**
+
+
 The TFT menu now eases selection color and vertical scroll position over 220 ms by default, with frame updates limited to about 30 FPS. Logical selection updates immediately, so callbacks from `activate()` do not wait for rendering. Call `update()` frequently from the main loop; do not add blocking delays. Rapid inputs retarget from the current interpolated position. Large jumps spanning at least a visible page snap rather than scroll through unrelated rows.
 
 ## API and integration

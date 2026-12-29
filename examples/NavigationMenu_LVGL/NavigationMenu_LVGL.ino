@@ -1,3 +1,4 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* ATOMNFT #002 LVGL v9 menu. CYD 320x240 landscape, TFT_eSPI + XPT2046.
  * LVGL v9 must be configured in lv_conf.h. Use external button/encoder
  * handlers to call menuUp(), menuDown(), menuSelect().
@@ -7,7 +8,7 @@
 #include <TFT_eSPI.h>
 #include <XPT2046_Touchscreen.h>
 #include <lvgl.h>
-#include <ATOMNFT_LVGL.h>
+#include <Flex_ESP32_UI_Kit_LVGL.h>
 TFT_eSPI tft;
 SPIClass touchBus(VSPI);
 XPT2046_Touchscreen touch(33);

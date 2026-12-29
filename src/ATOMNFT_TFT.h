@@ -7,3 +7,4 @@
 #include "TFTToast.h"
 #include "TFTGauge.h"
 #include "TFTGraph.h"
+#include "TFTSlider.h"

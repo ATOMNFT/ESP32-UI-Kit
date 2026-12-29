@@ -1,3 +1,4 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* Original ESP32 TTGO T-Display, ST7789 240x135 landscape.
  * TFT_eSPI Setup25 or equivalent plus LVGL v9 RGB565.
  * GPIO0 and GPIO35 active-low onboard buttons; demo state only.
@@ -5,7 +6,7 @@
 #include <Arduino.h>
 #include <TFT_eSPI.h>
 #include <lvgl.h>
-#include <ATOMNFT_LVGL.h>
+#include <Flex_ESP32_UI_Kit_LVGL.h>
 
 TFT_eSPI tft;
 ATOMNFT::LVGL::AnimatedToggle wifi, alerts;

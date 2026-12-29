@@ -1,18 +1,18 @@
-<p align="center"><img src="assets/banner.svg" alt="ATOMNFT ESP32 UI Kit — TFT_eSPI and LVGL v9" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="Flex ESP32 UI Kit — Created by ATOMNFT — TFT_eSPI and LVGL v9" width="100%"></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-CYD%20%2B%20T--Display%20tested-22C55E" alt="CYD and original T-Display tested">
-  <img src="https://img.shields.io/badge/version-v0.4.0-0891B2" alt="Version v0.4.0">
+  <img src="https://img.shields.io/badge/version-v0.5.0--dev-0891B2" alt="Development target v0.5.0">
   <img src="https://img.shields.io/badge/ESP32-Arduino-006F86" alt="ESP32 Arduino">
   <img src="https://img.shields.io/badge/TFT__eSPI-2.5.x-1185A5" alt="TFT eSPI 2.5">
   <img src="https://img.shields.io/badge/LVGL-v9.2.x-1185A5" alt="LVGL 9">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22C55E" alt="MIT license"></a>
 </p>
 
-<p align="center"><strong>Build interfaces, not boilerplate.</strong><br>Reusable display widgets and example sketches for ESP32 projects using <strong>TFT_eSPI</strong> and <strong>LVGL v9</strong>.</p>
+<p align="center"><strong>Flex_ESP32_UI_Kit — Created by ATOMNFT</strong><br><strong>Build interfaces, not boilerplate.</strong><br>Reusable display widgets and example sketches for ESP32 projects using <strong>TFT_eSPI</strong> and <strong>LVGL v9</strong>.</p>
 
 > [!NOTE]
-> **v0.4.0 — Real-Time Scrolling Graph:** Adds a reusable smooth-scrolling telemetry graph for TFT_eSPI and LVGL v9, with four dedicated CYD and original T-Display examples. The maintainer confirmed all four standalone v1.0.4 hardware tests and all four integrated graph hardware tests passed on December 20, 2026. All 22 example compilations passed [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50678158373) on implementation commit `029b9cf`. Existing widgets and examples are unchanged. See the graph guide for test scope and limitations; gallery images are illustrative UI mockups, not hardware screenshots.
+> **Development target v0.5.0 — Slider Controls & Flex branding:** Adds reusable TFT_eSPI and LVGL sliders with CYD touch and original T-Display buttons. All four standalone and all four integrated slider examples passed maintainer hardware testing on December 28, 2026; the maintainer reports much smoother TFT versions. All 26 Arduino example compilations and both supporting jobs passed [Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/52385900714) on slider implementation commit `5eae754`. The Flex branding update will have its own CI run. Stable v0.4.0 remains available until v0.5.0 is released. Gallery images are illustrative mockups, not hardware screenshots.
 
 ## Component gallery
 
@@ -22,8 +22,8 @@
 </table>
 
 <table>
-  <tr><td align="center" width="50%"><a href="assets/preview-toast.svg"><img src="assets/preview-toast.svg" width="100%" alt="Toast notification style mockup"></a></td><td align="center" width="50%"><a href="assets/preview-graph.svg"><img src="assets/preview-graph.svg" width="100%" alt="Scrolling graph mockup"></a></td></tr>
-  <tr><td align="center"><b>#004 · Toast Notifications</b><br><sub>Illustrative styles; one toast visible at a time</sub></td><td align="center"><b>#005 · Scrolling Graph</b><br><sub>Real-time telemetry, smooth motion and adaptive scale</sub></td></tr>
+  <tr><td align="center" width="33%"><a href="assets/preview-toast.svg"><img src="assets/preview-toast.svg" width="100%" alt="Toast notification style mockup"></a></td><td align="center" width="33%"><a href="assets/preview-graph.svg"><img src="assets/preview-graph.svg" width="100%" alt="Scrolling graph mockup"></a></td><td align="center" width="33%"><a href="assets/preview-slider.svg"><img src="assets/preview-slider.svg" width="100%" alt="Slider Controls mockup"></a></td></tr>
+  <tr><td align="center"><b>#004 · Toast Notifications</b><br><sub>Illustrative styles; one toast visible at a time</sub></td><td align="center"><b>#005 · Scrolling Graph</b><br><sub>Real-time telemetry, smooth motion and adaptive scale</sub></td><td align="center"><b>#006 · Slider Controls</b><br><sub>Stepped touch and button adjustment</sub></td></tr>
 </table>
 
 ## What's included?
@@ -35,13 +35,13 @@
 | 003 | Animated Radial Gauge | Library class + example | Library class + example | CYD + original T-Display tested; TFT flicker documented |
 | 004 | Toast Notification System | Library class + example | Library class + example | CYD + original T-Display tested |
 | 005 | Scrolling Graph | Library class + 2 examples | Library class + 2 examples | CYD + original T-Display hardware-tested (4/4 integrated graph examples) |
-| 006 | Touch Slider | Planned | Planned | Roadmap |
+| 006 | Slider Controls | Library class + 2 examples | Library class + 2 examples | 4/4 standalone and 4/4 integrated hardware tests passed |
 
-The goal is to offer **modular interfaces, nonblocking animation, configurable styling, and event/callback-driven behavior**. Each rendering backend has its own entry point: `ATOMNFT_TFT.h` or `ATOMNFT_LVGL.h`.
+The goal is to offer **modular interfaces, nonblocking animation, configurable styling, and event/callback-driven behavior**. Each rendering backend has its own Flex-named entry point: `Flex_ESP32_UI_Kit_TFT.h` or `Flex_ESP32_UI_Kit_LVGL.h`.
 
 ## Hardware support
 
-The initial examples focus on the **ESP32-2432S028R / CYD** (ILI9341, 320 × 240 landscape, XPT2046 touch). Ten dedicated examples for the original 240 × 135 TTGO T-Display (ST7789) across all five components have maintainer-reported hardware testing. The two new CYD graph examples passed as well; the ten existing CYD examples retain their earlier validation. Minor TFT gauge flicker remains; see the [T-Display setup and validation guide](docs/TTGO-T-Display.md) for details and limitations. ESP32-C3 Super Mini, LilyGO T-Embed and other T-Display variants remain unvalidated.
+The initial examples focus on the **ESP32-2432S028R / CYD** (ILI9341, 320 × 240 landscape, XPT2046 touch). Ten dedicated examples for the original 240 × 135 TTGO T-Display (ST7789) across all five components have maintainer-reported hardware testing. The two new CYD graph examples passed as well; the ten existing CYD examples retain their earlier validation. Minor TFT gauge flicker remains; see the [T-Display setup and validation guide](docs/TTGO-T-Display.md) for details and limitations. All four additional integrated slider examples passed maintainer hardware testing on CYD and original T-Display; the maintainer reports smoother TFT rendering. ESP32-C3 Super Mini, LilyGO T-Embed and other T-Display variants remain unvalidated.
 
 <details>
 <summary><strong>CYD reference pin configuration</strong></summary>
@@ -62,11 +62,15 @@ Configure `TFT_eSPI/User_Setup.h` (or a selected custom setup) for your actual b
 ### 1. Get the library
 
 1. Open the [GitHub releases page](https://github.com/ATOMNFT/ESP32-UI-Kit/releases).
-2. Download the source ZIP for v0.4.0 from Releases once published, or use the `dev` branch ZIP for development testing.
+2. Download the stable v0.4.0 source ZIP from Releases, or use the `dev` branch ZIP for development testing of v0.5.0.
 3. In Arduino IDE, choose **Sketch → Include Library → Add .ZIP Library** and select the downloaded ZIP.
 4. Install only the framework libraries required by the sketch you intend to build.
 
 **Note:** The kit is **not published in Arduino Library Manager**. Install the ZIP manually. Board-specific configuration is required.
+
+### Upgrading from ATOMNFT ESP32 UI Kit
+
+The library is now named `Flex_ESP32_UI_Kit`. Before installing it, move the old library folder outside your Arduino sketchbook's `libraries` directory (back it up first) so duplicate headers are not selected. The installed folder may be renamed to `Flex_ESP32_UI_Kit` if the ZIP installer keeps the old repository-derived name. The GitHub repository URL and legacy `ATOMNFT_TFT.h` / `ATOMNFT_LVGL.h` headers remain unchanged for compatibility. Existing `ATOMNFT::TFT` and `ATOMNFT::LVGL` namespaces are preserved; new sketches should prefer the Flex headers.
 
 ### 2. Install dependencies
 
@@ -78,11 +82,11 @@ Configure `TFT_eSPI/User_Setup.h` (or a selected custom setup) for your actual b
 | XPT2046_Touchscreen | 1.4 | CYD touch-enabled examples |
 | SPI | Included with Arduino core | Touch-enabled examples |
 
-**Independent backends:** Library consumers using `ATOMNFT_LVGL.h` do not require TFT_eSPI as a widget dependency. However, the **CYD LVGL example** uses TFT_eSPI to drive its physical display; a different LVGL display driver can be substituted in your own firmware.
+**Independent backends:** Library consumers using `Flex_ESP32_UI_Kit_LVGL.h` do not require TFT_eSPI as a widget dependency. However, the **CYD LVGL example** uses TFT_eSPI to drive its physical display; a different LVGL display driver can be substituted in your own firmware.
 
 ### 3. Open an example
 
-Under **File → Examples → ATOMNFT ESP32 UI Kit**, choose an available sketch (or open it under [`examples/`](https://github.com/ATOMNFT/ESP32-UI-Kit/tree/main/examples)). Select **ESP32 Dev Module** for CYD, review its `TFT_eSPI` setup and compile. Upload only once the configuration matches your board.
+Under **File → Examples → Flex_ESP32_UI_Kit**, choose an available sketch (or open it under [`examples/`](https://github.com/ATOMNFT/ESP32-UI-Kit/tree/main/examples)). Select **ESP32 Dev Module** for CYD, review its `TFT_eSPI` setup and compile. Upload only once the configuration matches your board.
 
 ## Quick start
 
@@ -90,7 +94,7 @@ Under **File → Examples → ATOMNFT ESP32 UI Kit**, choose an available sketch
 
 ```cpp
 #include <TFT_eSPI.h>
-#include <ATOMNFT_TFT.h>
+#include <Flex_ESP32_UI_Kit_TFT.h>
 
 TFT_eSPI tft;
 ATOMNFT::TFT::RadialGauge gauge(tft);
@@ -117,7 +121,7 @@ The LVGL display, buffer and tick **must already be initialized** before creatin
 
 ```cpp
 #include <lvgl.h>
-#include <ATOMNFT_LVGL.h>
+#include <Flex_ESP32_UI_Kit_LVGL.h>
 
 ATOMNFT::LVGL::RadialGauge gauge;
 
@@ -152,6 +156,10 @@ See [Toast integration and test guide](docs/Toast.md) and the `Toast_TFT` / `Toa
 
 See the [Scrolling Graph integration and test guide](docs/ScrollingGraph.md). Both renderers use the same 120-sample history, configurable sample/frame timing, optional autoscale and smooth interpolation. The four examples default to a synthetic telemetry source; replace the demo value with your own readings. Call `graph.push(value)` at regular intervals and `graph.update()` from the UI loop. Change `graph.style.trace` and call `graph.invalidate()` to customize colors. The LVGL display must already be initialized; the TFT graph checks its sprite allocation.
 
+### Slider Controls
+
+See the [Slider Controls integration and test guide](docs/Slider.md). Both backends share a stepped integer model. The CYD examples use touch, while the original T-Display examples use GPIO0/35 with nonblocking debounce and hold-to-repeat. Configure widget style before `begin()`, call `setValue()` or `adjust()`, and register `onChange()` for real settings. TFT uses a small RGB565 track sprite and direct fallback; LVGL uses its native slider. All four integrated examples passed maintainer hardware testing.
+
 ## Integration notes and limitations
 
 See [Known limitations and development backlog](KNOWN_LIMITATIONS.md) for tracked improvements.
@@ -159,10 +167,11 @@ See [Known limitations and development backlog](KNOWN_LIMITATIONS.md) for tracke
 - TFT radial gauge: check `begin()` for invalid geometry. The RGB565 band buffer reduces nominal sprite storage from 60,552 to 13,920 bytes at radius 85 (77% less); if allocation fails, drawing falls back to the TFT directly. Use `isBuffered()` and `bufferBytes()` to inspect the mode. Direct drawing may flicker and resets the viewport/text settings; reserve the gauge rectangle on a full-screen viewport. The maintainer confirmed smooth buffered animation, correct direct rendering with minor flicker, and repeated mode switching on CYD. See [TFT gauge validation](docs/TFTGauge.md).
 - TFT navigation menu: check `begin()` for invalid geometry; the reusable RGB565 row sprite uses 25,536 nominal pixel bytes in the four-row CYD examples (75% less than the original full-menu sprite). It automatically falls back to direct drawing if allocation fails. Selection-only changes repaint only affected rows. The maintainer confirmed smooth, flicker-free buffered scrolling beyond the fourth row and successful mode switching on CYD. Direct scrolling may flicker and resets the viewport/text settings. Set `style.duration` to customize timing or zero for instant updates. See [TFT menu validation](docs/TFTMenu.md).
 - Scrolling Graph: the TFT version uses an 8-bit panel sprite with no direct fallback; check `begin()`. LVGL uses a custom plot and partial display buffer. Regular sampling is needed for smooth motion; the trace is up to one sample behind the live label. See [Scrolling Graph limitations](docs/ScrollingGraph.md#memory-and-limitations).
+- Slider: check geometry and buffer mode; TFT direct fallback may flicker, CYD calibration is board-specific, and LVGL parent/widget lifetime rules apply. See [slider limitations](docs/Slider.md).
 - Keep widget sizes and coordinates within the display and provide valid positive dimensions and finite gauge ranges. Use finite thresholds.
 - LVGL gauge: call `end()` before recreating the gauge or deleting its parent. The widget does not track external parent deletion.
-- Configure `lv_conf.h` for LVGL v9, enabling switch, arc, label and button widgets and RGB565 for the supplied CYD examples.
-- Example touch calibration is CYD-specific. External button and encoder drivers are not included.
+- Configure `lv_conf.h` for LVGL v9, enabling switch, arc, label, slider and button widgets and RGB565 for the supplied CYD examples.
+- Example touch calibration is CYD-specific. The slider includes a reusable debounced two-button adapter; generic encoder drivers are not included.
 - Automated compilation uses the pinned dependency versions documented below. Check the Actions run before treating a change as compile-verified. Hardware testing is maintainer-reported.
 
 ## Repository layout
@@ -171,8 +180,10 @@ See [Known limitations and development backlog](KNOWN_LIMITATIONS.md) for tracke
 ESP32-UI-Kit/
 ├── assets/                 # Illustrative component previews
 ├── src/
-│   ├── ATOMNFT_TFT.h      # TFT_eSPI widgets
-│   ├── ATOMNFT_LVGL.h     # LVGL v9 widgets
+│   ├── Flex_ESP32_UI_Kit_TFT.h # TFT_eSPI public entry point
+│   ├── ATOMNFT_TFT.h      # Compatible TFT_eSPI implementation
+│   ├── Flex_ESP32_UI_Kit_LVGL.h # LVGL public entry point
+│   ├── ATOMNFT_LVGL.h     # Compatible LVGL implementation
 │   ├── GaugeModel.h       # Shared gauge state/animation
 │   ├── TFTGauge.h         # RGB565 bands and direct fallback
 │   ├── MenuModel.h        # Shared navigation model
@@ -186,7 +197,10 @@ ESP32-UI-Kit/
 │   ├── LVGLToast.h        # LVGL toast widget
 │   ├── GraphModel.h       # Shared scrolling graph history/animation
 │   ├── TFTGraph.h         # RGB332 sprite graph
-│   └── LVGLGraph.h        # LVGL custom plot
+│   ├── LVGLGraph.h        # LVGL custom plot
+│   ├── SliderModel.h      # Stepped value and button model
+│   ├── TFTSlider.h        # Animated track sprite
+│   └── LVGLSlider.h       # Native LVGL slider
 ├── examples/
 │   ├── AnimatedToggle/
 │   ├── AnimatedMenu_TFT/
@@ -209,7 +223,11 @@ ESP32-UI-Kit/
 │   ├── ScrollingGraph_TFT/
 │   ├── ScrollingGraph_LVGL/
 │   ├── ScrollingGraph_TDisplay_TFT/
-│   └── ScrollingGraph_TDisplay_LVGL/
+│   ├── ScrollingGraph_TDisplay_LVGL/
+│   ├── Slider_TFT/
+│   ├── Slider_LVGL/
+│   ├── Slider_TDisplay_TFT/
+│   └── Slider_TDisplay_LVGL/
 ├── docs/                   # Integration and hardware test guides
 ├── tests/                  # Host regression tests
 ├── library.properties
@@ -219,7 +237,7 @@ ESP32-UI-Kit/
 
 ## Automated Arduino compilation
 
-The [Arduino compilation workflow](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/workflows/arduino-compile.yml) runs on pushes and pull requests targeting `main` or `dev`. It discovers every Arduino example (including future examples) and compiles each as a separate job. With #005 included, the matrix contains 22 example compilation jobs, plus discovery and the TFT gauge/menu host regression job. All 24 jobs passed on the [graph implementation commit](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50678158373). Check the current commit's run before merging. The primary sketch must match its folder name. Use the `_LVGL` suffix for LVGL examples.
+The [Arduino compilation workflow](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/workflows/arduino-compile.yml) runs on pushes and pull requests targeting `main` or `dev`. It discovers every Arduino example (including future examples) and compiles each as a separate job. With #006 included, the matrix contains 26 example compilation jobs, plus discovery and the host regression job (gauge/menu and slider). All 28 jobs passed on the [slider implementation commit](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/52385900714). Previously all 24 jobs passed on the [graph implementation commit](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/50678158373). Check the current commit's run before merging. The primary sketch must match its folder name. Use the `_LVGL` suffix for LVGL examples.
 
 | CI dependency | Pinned version |
 |---|---|
@@ -250,4 +268,4 @@ MIT © 2026 ATOMNFT. See [LICENSE](LICENSE).
 
 ---
 
-<p align="center"><strong>ATOMNFT ESP32 UI Kit</strong> · Designed for makers, embedded developers and practical ESP32 firmware projects.</p>
+<p align="center"><strong>Flex_ESP32_UI_Kit</strong> · Created by ATOMNFT · Designed for makers, embedded developers and practical ESP32 firmware projects.</p>

@@ -1,5 +1,6 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 // #004 CYD LVGL v9 toast demo. RGB565 partial buffer.
-#include <ATOMNFT_LVGL.h>
+#include <Flex_ESP32_UI_Kit_LVGL.h>
 #include <TFT_eSPI.h>
 #include <XPT2046_Touchscreen.h>
 #include <SPI.h>

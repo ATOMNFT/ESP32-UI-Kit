@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — Unreleased — Slider Controls & Flex branding
+
+- Add #006 Slider Controls: shared stepped integer model and nonblocking two-button debounce/repeat controller.
+- Add TFT_eSPI track sprite with direct fallback and native LVGL slider with configurable colors, unit, range, step and callbacks.
+- Add four CYD/original T-Display examples, test guide, gallery mockup and host regression tests.
+- Maintainer confirmed all four standalone sketches passed hardware testing on 2026-12-28 (CYD TFT v1.0.1; CYD LVGL and both TTGO v1.0.0). All four integrated examples passed maintainer hardware testing on 2026-12-28; TFT versions were reported much smoother. All 28 CI jobs (26 Arduino example compilations, discovery, host regression) passed on slider implementation commit `5eae754` ([Arduino CI](https://github.com/ATOMNFT/ESP32-UI-Kit/actions/runs/52385900714)).
+- Rename the library to Flex_ESP32_UI_Kit — Created by ATOMNFT. Add Flex-named public headers, update example includes and branding, and preserve the legacy headers and namespaces. Widget implementations and demo behavior are unchanged; CI auto-discovers 26 sketches.
+
 ## 0.4.0 — 2026-12-20 — Real-Time Scrolling Graph
 
 - Add #005 Real-time Scrolling Graph from standalone v1.0.4: shared fixed-capacity sample model, smooth interpolation, clipped segments and eased autoscale contraction.

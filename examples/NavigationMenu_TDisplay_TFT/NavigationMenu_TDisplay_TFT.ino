@@ -1,3 +1,4 @@
+// Flex_ESP32_UI_Kit | Created by ATOMNFT
 /* Original ESP32 TTGO T-Display, ST7789 240x135 landscape.
  * TFT_eSPI Setup25 or equivalent.
  * GPIO0 short = up; GPIO35 short = down, hold >=500 ms = activate.
@@ -5,7 +6,7 @@
  */
 #include <Arduino.h>
 #include <TFT_eSPI.h>
-#include <ATOMNFT_TFT.h>
+#include <Flex_ESP32_UI_Kit_TFT.h>
 
 TFT_eSPI tft;
 const ATOMNFT::MenuItem items[] = {

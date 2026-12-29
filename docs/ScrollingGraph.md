@@ -1,5 +1,8 @@
 # #005 — Real-time Scrolling Graph
 
+**Flex_ESP32_UI_Kit — Created by ATOMNFT**
+
+
 Two reusable, nonblocking renderers share the fixed-memory `GraphModel.h` extracted from the maintainer-tested standalone v1.0.4 sketches. Both interpolate horizontal movement between samples, clip line segments at the plot edges, and optionally ease autoscale contraction. Expansion is immediate so new values are not clipped. This is a single-series telemetry widget, not a data logger.
 
 ## Examples and hardware
@@ -30,7 +33,7 @@ The T-Display uses TFT_eSPI Setup25 (ST7789, native 135 × 240); see the [board 
 TFT_eSPI:
 
 ```cpp
-#include <ATOMNFT_TFT.h>
+#include <Flex_ESP32_UI_Kit_TFT.h>
 TFT_eSPI tft;
 ATOMNFT::TFT::ScrollingGraph graph(tft);
 
@@ -50,7 +53,7 @@ void loop() { graph.update(); /* sample on your own schedule */ }
 LVGL (display, buffer, and tick must already be configured):
 
 ```cpp
-#include <ATOMNFT_LVGL.h>
+#include <Flex_ESP32_UI_Kit_LVGL.h>
 ATOMNFT::LVGL::ScrollingGraph graph;
 
 bool createGraph() {
